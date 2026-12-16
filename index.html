@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>수아빈스튜디오 | 실용 웹툴 모음</title>
+<meta name="description" content="공모주 균등배정 수익 계산기 등 매일 쓰는 돈 계산을 3초에 끝내는 무료 웹툴 모음입니다. 설치 없이 브라우저에서 바로 계산하세요.">
+<meta name="keywords" content="실용 웹툴, 무료 계산기, 공모주 계산기, 공모주 균등배정 계산기, 연말정산 계산기, 퇴직금 계산기, 수아빈스튜디오">
+<meta name="robots" content="index, follow">
+<meta name="author" content="수아빈스튜디오">
+<meta name="theme-color" content="#0f766e">
+<meta property="og:type" content="website">
+<meta property="og:title" content="수아빈스튜디오 | 실용 웹툴 모음">
+<meta property="og:description" content="공모주 균등배정 수익 계산기 등 매일 쓰는 돈 계산을 3초에 끝내는 무료 웹툴 모음.">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:url" content="https://aimmingg-dot.github.io/">
+<meta name="twitter:card" content="summary">
+<meta name="format-detection" content="telephone=no">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f766e'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='%23ffffff' font-family='sans-serif' font-weight='700'%3E%EC%88%98%3C/text%3E%3C/svg%3E">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "수아빈스튜디오 실용 웹툴",
+  "url": "https://aimmingg-dot.github.io/",
+  "inLanguage": "ko",
+  "description": "매일 쓰는 돈 계산을 3초에 끝내는 무료 웹툴 모음",
+  "hasPart": [
+    {
+      "@type": "WebApplication",
+      "name": "공모주 균등배정 예상수익 & 손익분기 계산기",
+      "url": "https://aimmingg-dot.github.io/ipo-calculator/",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "All",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" }
+    }
+  ]
+}
+</script>
+<style>
+  :root{
+    --bg:#f4f6f9;
+    --card:#ffffff;
+    --text:#111827;
+    --text-2:#374151;
+    --muted:#6b7280;
+    --line:#e2e8f0;
+    --brand:#0f766e;
+    --brand-2:#14b8a6;
+    --brand-soft:#e6f5f2;
+    --shadow:0 1px 2px rgba(15,23,42,.06), 0 10px 28px -14px rgba(15,23,42,.22);
+    --radius:18px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0b1220;
+      --card:#121b2e;
+      --text:#e8eef9;
+      --text-2:#c7d2e4;
+      --muted:#93a1b8;
+      --line:#22304b;
+      --brand:#2dd4bf;
+      --brand-2:#14b8a6;
+      --brand-soft:#0e2b2a;
+      --shadow:0 1px 2px rgba(0,0,0,.4), 0 12px 30px -16px rgba(0,0,0,.8);
+    }
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR","Helvetica Neue",Arial,sans-serif;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:980px;margin:0 auto;padding:0 20px}
+  header.hero{
+    padding:56px 0 34px;
+    border-bottom:1px solid var(--line);
+    background:
+      radial-gradient(680px 240px at 12% -20%, var(--brand-soft), transparent 70%),
+      var(--bg);
+  }
+  .brandline{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:800;letter-spacing:.04em;color:var(--brand)}
+  .brandline .dot{width:9px;height:9px;border-radius:50%;background:var(--brand-2);box-shadow:0 0 0 4px var(--brand-soft)}
+  h1{
+    margin:14px 0 10px;
+    font-size:clamp(27px,5.6vw,40px);
+    line-height:1.25;
+    letter-spacing:-.02em;
+    font-weight:800;
+  }
+  h1 em{font-style:normal;color:var(--brand)}
+  .lede{margin:0;max-width:44em;color:var(--text-2);font-size:15.5px}
+  .stats{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px;padding:0;list-style:none}
+  .stats li{
+    font-size:12.5px;font-weight:700;color:var(--brand);
+    background:var(--brand-soft);border:1px solid color-mix(in srgb, var(--brand) 22%, transparent);
+    padding:6px 12px;border-radius:999px;
+  }
+  main{padding:38px 0 20px}
+  .sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0 0 16px}
+  .sec-head h2{margin:0;font-size:17px;letter-spacing:-.01em}
+  .sec-head span{font-size:12.5px;color:var(--muted);font-weight:600}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(268px,1fr));gap:16px;margin:0;padding:0;list-style:none}
+  .card{
+    display:flex;flex-direction:column;height:100%;
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    box-shadow:var(--shadow);padding:20px;
+    transition:transform .16s ease, border-color .16s ease, box-shadow .16s ease;
+  }
+  a.card:hover{transform:translateY(-3px);border-color:color-mix(in srgb, var(--brand) 45%, var(--line))}
+  a.card:focus-visible{outline:3px solid var(--brand-2);outline-offset:3px}
+  .tag{
+    align-self:flex-start;font-size:11.5px;font-weight:800;letter-spacing:.02em;
+    color:var(--brand);background:var(--brand-soft);border-radius:8px;padding:4px 9px;
+  }
+  .card h3{margin:12px 0 6px;font-size:17.5px;line-height:1.35;letter-spacing:-.01em}
+  .card p{margin:0 0 16px;font-size:13.5px;color:var(--muted)}
+  .card .go{margin-top:auto;font-size:13.5px;font-weight:800;color:var(--brand);display:flex;align-items:center;gap:6px}
+  .card .go::after{content:"→";transition:transform .16s ease}
+  a.card:hover .go::after{transform:translateX(3px)}
+  .card.soon{opacity:.72;border-style:dashed}
+  .card.soon .go{color:var(--muted);font-weight:700}
+  footer{border-top:1px solid var(--line);margin-top:26px;padding:26px 0 44px;color:var(--muted);font-size:12.5px}
+  footer p{margin:0 0 6px}
+  footer a{color:var(--brand);font-weight:700}
+  @media (max-width:420px){
+    header.hero{padding:40px 0 28px}
+    .card{padding:17px}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="brandline"><span class="dot"></span>수아빈스튜디오</div>
+    <h1>매일 쓰는 돈 계산,<br><em>3초</em>에 끝내는 웹툴</h1>
+    <p class="lede">설치도 회원가입도 없이 브라우저에서 바로 쓰는 무료 계산기 모음입니다. 숫자만 넣으면 결과가 나옵니다.</p>
+    <ul class="stats">
+      <li>무료 · 로그인 없음</li>
+      <li>모바일 최적화</li>
+      <li>2026년 세율 기준</li>
+    </ul>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="sec-head">
+    <h2>지금 쓸 수 있는 웹툴</h2>
+    <span>1개 운영 중</span>
+  </div>
+
+  <ul class="grid">
+    <li>
+      <a class="card" href="./ipo-calculator/">
+        <span class="tag">공모주 · 투자</span>
+        <h3>공모주 균등배정 수익 계산기</h3>
+        <p>공모가와 최소 청약 주식수만 넣으면 필요 증거금, 세금·수수료 차감 후 순수익, 손익분기 매도가까지 한 번에 나옵니다.</p>
+        <span class="go">계산하러 가기</span>
+      </a>
+    </li>
+    <li>
+      <a class="card" href="./ipo-calculator/#scenario">
+        <span class="tag">공모주 · 시나리오</span>
+        <h3>상장일 시나리오별 수익표</h3>
+        <p>공모가의 60~400% 가격제한폭 안에서 +30%·+60%·+100%·+200%·+300% 구간별 순수익을 표로 비교합니다.</p>
+        <span class="go">표로 보기</span>
+      </a>
+    </li>
+    <li>
+      <div class="card soon">
+        <span class="tag">여행 · 준비 중</span>
+        <h3>일본여행 엔화·면세 한도 계산기</h3>
+        <p>환율과 면세 한도, 반입 제한을 한 화면에서 정리하는 계산기입니다.</p>
+        <span class="go">곧 공개</span>
+      </div>
+    </li>
+    <li>
+      <div class="card soon">
+        <span class="tag">연말정산 · 준비 중</span>
+        <h3>2026 연말정산 환급 계산기</h3>
+        <p>소득·공제 항목으로 예상 환급액과 추가 납부액을 미리 확인합니다.</p>
+        <span class="go">곧 공개</span>
+      </div>
+    </li>
+    <li>
+      <div class="card soon">
+        <span class="tag">퇴직 · 준비 중</span>
+        <h3>퇴직금 간편 계산기</h3>
+        <p>재직 기간과 평균임금으로 예상 퇴직금을 즉시 계산합니다.</p>
+        <span class="go">곧 공개</span>
+      </div>
+    </li>
+  </ul>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>수아빈스튜디오 · 실용 웹툴</p>
+    <p>모든 계산 결과는 참고용입니다. 청약·매매로 인한 손익의 최종 판단과 책임은 이용자에게 있습니다.</p>
+    <p>문의: <a href="https://github.com/aimmingg-dot">github.com/aimmingg-dot</a></p>
+  </div>
+</footer>
+
+</body>
+</html>
