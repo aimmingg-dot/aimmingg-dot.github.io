@@ -1326,17 +1326,24 @@
   /* ---------- mobile bar visibility ---------- */
   function watchBar() {
     var bar = el("mbar"), card = el("resultsCard");
-    if (!("IntersectionObserver" in window)) return;
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) {
-        var visible = en.isIntersecting && en.intersectionRatio > 0.18;
-        bar.classList.toggle("show", !visible && window.matchMedia("(max-width: 900px)").matches);
-      });
-    }, { threshold: [0, 0.18, 0.5] });
-    io.observe(card);
-    window.addEventListener("resize", function () {
-      if (!window.matchMedia("(max-width: 900px)").matches) bar.classList.remove("show");
-    });
+    var cardVisible = false;
+    function update() {
+      var mobile = window.matchMedia("(max-width: 900px)").matches;
+      var scrolled = (window.scrollY || window.pageYOffset || 0) > 380;
+      bar.classList.toggle("show", mobile && scrolled && !cardVisible);
+    }
+    if ("IntersectionObserver" in window) {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          cardVisible = en.isIntersecting && en.intersectionRatio > 0.18;
+        });
+        update();
+      }, { threshold: [0, 0.18, 0.5] });
+      io.observe(card);
+    }
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    update();
   }
 
   /* ---------- ad slot placeholders ---------- */
