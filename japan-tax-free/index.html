@@ -838,6 +838,42 @@
           <h3>Partner space</h3>
           <p>Travel insurance, eSIM and card offers for Japan trips will appear here once the partnerships are live. Nothing on this page is paid placement today.</p>
         </div>
+
+        <!-- ==================================================================
+             [HIDDEN SLOT] Kmong Fukuoka guide banner — prepared 2026-12-17
+             Status: the Kmong listing (#927942, 10,000원, Korean) is still in
+             review (승인 대기, 영업일 7일). Nothing here renders while the
+             `hidden` attribute is present: not on screen, not to screen
+             readers, and the anchor is not followed or crawled.
+
+             To publish after approval (2 steps, nothing else to touch):
+               1) delete the word `hidden` from the div below
+               2) replace href="#kmong-927942-pending" with the live Kmong
+                  service URL (https://kmong.com/gig/<number> — confirm the
+                  number on https://kmong.com/my-gigs after approval;
+                  /gig/927942 does not resolve while the listing is unapproved)
+             The card is built to slot into this 2-column row: when this block
+             is shown, delete the partner-slot just above it so the row keeps
+             two columns.
+
+             COPY — approved by the 대표 (Muse 회의실 2026-12-17 14:59):
+               "계산기 챙기셨나요? 면세 쇼핑 명소와 알짜 동선까지 한 번에 보기 →"
+             OPEN ITEM before publishing: the guide's chapter 5 covers the
+             2026-11-01 refund procedure, not a list of duty-free shopping
+             spots, so "면세 쇼핑 명소" is not backed by the product.
+             A copy that matches the TOC is prepared in the comment at the end
+             of this block — use one or the other, not both.
+             Also: this page is English (lang="en"); the banner text is Korean
+             on purpose, for readers arriving from the Korean blog/shorts.
+             ================================================================== -->
+        <div class="promo-card" id="kmongGuideSlot" lang="ko" hidden>
+          <span class="tag">가이드 · 크몽</span>
+          <h3>후쿠오카 3박 4일 실전 가이드</h3>
+          <p lang="ko">계산기 챙기셨나요? 면세 쇼핑 명소와 알짜 동선까지 한 번에 보기 →</p>
+          <span class="promo-meta">PDF 22p · 2026년 11월 면세 개편 반영 · 10,000원</span>
+          <a class="promo-cta" href="#kmong-927942-pending" rel="noopener">후쿠오카 가이드 보기<span class="cta-arrow" aria-hidden="true">→</span></a>
+          <!-- 대안 문구 (목차와 일치): "계산기 챙기셨나요? 면세 환급 6단계와 3박 4일 동선까지 한 번에 보기 →" -->
+        </div>
       </div>
 
       <div class="ad-slot ad-banner" data-slot="bottom" aria-hidden="true">
