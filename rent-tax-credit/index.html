@@ -1,0 +1,1568 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>월세 세액공제 계산기 2026 | 월세·주거비 세액공제 환급액 계산</title>
+<meta name="description" content="연간 총급여와 월세액만 넣으면 2026년 귀속 월세 세액공제 환급액(17%·15%, 연 1,000만원 한도)을 바로 계산합니다. 무주택 세대주·전입신고·주택 요건 확인과 월세 현금영수증 소득공제 대안 비교까지 한 번에.">
+<meta name="keywords" content="월세 세액공제 계산기, 월세 세액공제 2026, 월세 세액공제 환급액, 월세 세액공제 17%, 월세 세액공제 한도 1000만원, 월세 현금영수증 소득공제, 연말정산 월세 공제, 주거비 세액공제">
+<meta name="robots" content="index, follow">
+<meta name="author" content="수아빈스튜디오">
+<meta name="theme-color" content="#0f766e">
+<meta property="og:type" content="website">
+<meta property="og:title" content="월세·주거비 세액공제 계산기 (2026년 연말정산) — 월세 세액공제 환급액 계산">
+<meta property="og:description" content="총급여·월세액만 넣으면 월세 세액공제 환급액을 3초에 계산합니다. 요건 체크와 현금영수증 소득공제 대안 비교까지.">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:url" content="https://aimmingg-dot.github.io/rent-tax-credit/">
+<meta name="twitter:card" content="summary">
+<meta name="format-detection" content="telephone=no">
+<link rel="canonical" href="https://aimmingg-dot.github.io/rent-tax-credit/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f766e'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='%23ffffff' font-family='sans-serif' font-weight='700'%3E%EC%A7%91%3C/text%3E%3C/svg%3E">
+<!--
+  ┌──────────────────────────────────────────────────────────────────────┐
+  │ 애드센스 삽입 위치 안내                                                │
+  │ 1) <head> 안에 애드센스 자동광고 스크립트를 넣거나,                    │
+  │ 2) 아래 3곳(.ad-slot)의 <div class="ad-inner"> 안에                    │
+  │    <ins class="adsbygoogle" ...></ins> 코드를 붙여 넣으세요.            │
+  │ 3) 광고가 붙기 전에는 점선 자리표시자만 보이고, 실제 사용자에게는        │
+  │    "광고" 라벨만 노출됩니다. (심사 전 빈 영역으로 보이지 않게 처리)      │
+  └──────────────────────────────────────────────────────────────────────┘
+-->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "월세·주거비 세액공제 계산기 (2026년 연말정산)",
+      "url": "https://aimmingg-dot.github.io/rent-tax-credit/",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "All",
+      "inLanguage": "ko",
+      "description": "연간 총급여와 월세액으로 2026년 귀속 월세 세액공제 예상 환급액을 계산하고, 무주택 세대주·전입신고·주택 요건 충족 여부와 월세 현금영수증 소득공제 대안을 함께 안내하는 무료 계산기.",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+      "featureList": [
+        "월세 세액공제 17%·15% 공제율 자동 판정",
+        "연간 월세액 1,000만원 한도 적용 및 초과분 안내",
+        "주택 면적·기준시가, 무주택 세대주, 전입신고 요건 체크",
+        "월세 현금영수증 소득공제 대안 추정"
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "월세 세액공제는 얼마까지 돌려받나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "연간 지급한 월세액 중 최대 1,000만원까지 공제 대상이 됩니다. 총급여 5,500만원 이하(종합소득금액 4,500만원 이하)는 17%로 최대 170만원, 총급여 5,500만원 초과~8,000만원 이하(종합소득금액 7,000만원 이하)는 15%로 최대 150만원입니다. 실제 공제액은 종합소득산출세액을 넘을 수 없습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "총급여가 8,000만원을 넘으면 아예 못 받나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "월세 세액공제는 받을 수 없습니다. 대신 월세에 대해 현금영수증을 발급받아 신용카드 등 사용금액 소득공제에 넣을 수 있습니다. 집주인 동의 없이 홈택스·손택스에서 임대차계약서와 이체 내역을 첨부해 주택임차료 현금영수증을 신청하면 되고, 현금영수증 공제율은 30%(총급여의 25% 초과분, 기본한도 내)입니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "전입신고를 안 했으면 월세 세액공제를 못 받나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "네, 받을 수 없습니다. 임대차계약증서의 주소지와 주민등록표 등본의 주소지가 같아야 하고, 근로자 본인이 그 집에 실제 거주해야 합니다. 타지에 사는 자녀의 월세를 부모가 내는 경우처럼 부모가 그 주소지에 전입신고하지 않았다면 공제되지 않습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "주택 면적과 기준시가 기준은 어떻게 되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "국민주택규모(전용면적 85㎡ 이하, 수도권 외 도시지역이 아닌 읍·면 지역은 100㎡ 이하)이거나 기준시가 4억원 이하인 주택 중 하나만 충족하면 됩니다. 2026년부터 기본공제대상 자녀·손자녀가 3명 이상이면 100㎡ 이하까지 인정됩니다. 주거용 오피스텔과 고시원도 포함되며, 기준시가는 임대차계약 체결일을 기준으로 판단합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "세대원이나 맞벌이 주말부부도 각자 받을 수 있나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "세대주가 월세 세액공제·주택청약저축 소득공제·주택임차차입금 원리금상환액·장기주택저당차입금 이자상환액 공제를 받지 않으면 무주택 세대원도 받을 수 있습니다. 2026년 1월 1일 이후 지급한 월세부터는 주소지가 서로 다른 시·군·구에 있는 무주택 맞벌이 부부(주말부부)가 각자 공제를 받을 수 있고, 부부 합산 월세액 연 1,000만원이 한도입니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "월세 세액공제와 현금영수증 소득공제를 같이 받을 수 있나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "아니요. 같은 월세에 대해 월세 세액공제와 신용카드 등 사용금액 소득공제(현금영수증)는 중복 적용할 수 없어 하나만 선택해야 합니다. 세액공제 요건을 충족하면 일반적으로 세액공제가 더 유리하지만, 요건을 충족하지 못하면 현금영수증 소득공제가 대안이 됩니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "세액공제를 받으면 표준세액공제 13만원은 못 받나요? 어떤 서류가 필요한가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "월세 세액공제나 특별세액공제·특별소득공제를 신청하면 표준세액공제 연 13만원은 적용되지 않으므로, 유리한 쪽을 선택해야 합니다. 연말정산 때 회사에 주민등록표등본, 임대차계약증서 사본, 계좌이체 영수증 등 월세액 지급 증빙 서류를 제출합니다."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "수아빈스튜디오 실용 웹툴 모음",
+          "item": "https://aimmingg-dot.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "월세·주거비 세액공제 계산기",
+          "item": "https://aimmingg-dot.github.io/rent-tax-credit/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<style>
+  :root{
+    --bg:#f4f6f9;
+    --bg-soft:#eef1f6;
+    --card:#ffffff;
+    --card-2:#f8fafc;
+    --text:#111827;
+    --text-2:#374151;
+    --muted:#6b7280;
+    --line:#e2e8f0;
+    --line-strong:#cbd5e1;
+    --brand:#0f766e;
+    --brand-2:#14b8a6;
+    --brand-soft:#e6f5f2;
+    --good:#047857;
+    --good-soft:#ecfdf5;
+    --bad:#b91c1c;
+    --bad-soft:#fef2f2;
+    --warn:#b45309;
+    --warn-soft:#fffbeb;
+    --shadow:0 1px 2px rgba(15,23,42,.06), 0 8px 24px -12px rgba(15,23,42,.18);
+    --radius:16px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --bg:#0b1220;
+      --bg-soft:#0f172a;
+      --card:#121b2e;
+      --card-2:#16203a;
+      --text:#e8eef9;
+      --text-2:#c7d2e4;
+      --muted:#93a1b8;
+      --line:#22304b;
+      --line-strong:#33445f;
+      --brand:#2dd4bf;
+      --brand-2:#14b8a6;
+      --brand-soft:#0e2b2a;
+      --good:#34d399;
+      --good-soft:#0c2a22;
+      --bad:#f87171;
+      --bad-soft:#2a1414;
+      --warn:#fbbf24;
+      --warn-soft:#2a2110;
+      --shadow:0 1px 2px rgba(0,0,0,.4), 0 12px 30px -16px rgba(0,0,0,.7);
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg:#0b1220;
+    --bg-soft:#0f172a;
+    --card:#121b2e;
+    --card-2:#16203a;
+    --text:#e8eef9;
+    --text-2:#c7d2e4;
+    --muted:#93a1b8;
+    --line:#22304b;
+    --line-strong:#33445f;
+    --brand:#2dd4bf;
+    --brand-2:#14b8a6;
+    --brand-soft:#0e2b2a;
+    --good:#34d399;
+    --good-soft:#0c2a22;
+    --bad:#f87171;
+    --bad-soft:#2a1414;
+    --warn:#fbbf24;
+    --warn-soft:#2a2110;
+    --shadow:0 1px 2px rgba(0,0,0,.4), 0 12px 30px -16px rgba(0,0,0,.7);
+  }
+
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR","Helvetica Neue",Arial,sans-serif;
+    font-size:16px;
+    line-height:1.6;
+    word-break:keep-all;
+    overflow-wrap:break-word;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{width:100%;max-width:1080px;margin:0 auto;padding:0 16px}
+
+  /* header */
+  .site-head{
+    background:var(--card);
+    border-bottom:1px solid var(--line);
+    position:sticky;top:0;z-index:20;
+    backdrop-filter:saturate(120%) blur(8px);
+  }
+  .head-inner{display:flex;align-items:center;justify-content:space-between;gap:12px;height:56px}
+  .brand{display:flex;align-items:center;gap:8px;font-weight:800;letter-spacing:-.02em;font-size:15px}
+  .brand .dot{width:8px;height:8px;border-radius:99px;background:var(--brand-2);display:inline-block}
+  .brand .yr{font-size:11px;font-weight:700;color:var(--brand);background:var(--brand-soft);padding:2px 6px;border-radius:6px}
+  .theme-btn{
+    appearance:none;border:1px solid var(--line);background:var(--card-2);color:var(--text);
+    width:38px;height:38px;border-radius:12px;font-size:16px;cursor:pointer;line-height:1;
+  }
+  .theme-btn:hover{border-color:var(--line-strong)}
+
+  /* hero */
+  .hero{padding:26px 0 6px}
+  .hero h1{
+    margin:0 0 8px;font-size:clamp(21px,4.6vw,30px);line-height:1.32;letter-spacing:-.03em;font-weight:800;
+  }
+  .hero p{margin:0;color:var(--muted);font-size:14.5px}
+  .hero p b{color:var(--text-2)}
+  .hero-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+  .chip{
+    display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;
+    background:var(--card);border:1px solid var(--line);color:var(--text-2);
+    padding:6px 10px;border-radius:999px;
+  }
+  .chip b{color:var(--brand);font-weight:800}
+
+  /* layout */
+  .layout{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:16px;margin-top:18px;align-items:start}
+  .panel{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    box-shadow:var(--shadow);padding:18px;
+  }
+  .panel h2{margin:0 0 14px;font-size:15px;font-weight:800;letter-spacing:-.01em;display:flex;align-items:center;gap:8px}
+  .panel h2 .ic{font-size:15px}
+  .results-panel{position:sticky;top:72px}
+  .sub-h{font-size:13.5px;font-weight:800;margin:16px 0 0;letter-spacing:-.01em}
+
+  /* fields */
+  .field{margin-bottom:16px}
+  .field:last-child{margin-bottom:0}
+  .label-row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
+  label.lbl,.lbl{font-size:13px;font-weight:700;color:var(--text-2)}
+  .hint{font-size:11.5px;color:var(--muted);font-weight:500}
+  .input-wrap{position:relative;display:flex;align-items:center}
+  input[type="number"],input[type="text"],select{
+    width:100%;appearance:none;border:1px solid var(--line-strong);background:var(--card-2);color:var(--text);
+    border-radius:12px;padding:12px 14px;font-size:16px;font-weight:700;font-family:inherit;
+    letter-spacing:-.01em;
+  }
+  input[type="number"]:focus,select:focus{outline:2.5px solid var(--brand-2);outline-offset:1px;border-color:var(--brand-2)}
+  .unit{
+    position:absolute;right:12px;font-size:12.5px;color:var(--muted);font-weight:700;pointer-events:none;background:var(--card-2);padding-left:6px;
+  }
+  input.has-unit{padding-right:52px}
+  select{font-weight:600;background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);
+    background-position:calc(100% - 18px) 21px,calc(100% - 13px) 21px;background-size:5px 5px,5px 5px;background-repeat:no-repeat;padding-right:38px}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+  .pill{
+    appearance:none;border:1px solid var(--line-strong);background:var(--card);color:var(--text-2);
+    font-size:12.5px;font-weight:700;padding:7px 11px;border-radius:999px;cursor:pointer;font-family:inherit;line-height:1;
+  }
+  .pill:hover{border-color:var(--brand-2);color:var(--brand)}
+  .pill[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff}
+  .seg{display:flex;background:var(--card-2);border:1px solid var(--line-strong);border-radius:12px;padding:3px;gap:3px}
+  .seg button{
+    flex:1;appearance:none;border:0;background:transparent;color:var(--muted);font-family:inherit;
+    font-size:12.5px;font-weight:700;padding:9px 6px;border-radius:9px;cursor:pointer;
+  }
+  .seg button[aria-pressed="true"]{background:var(--card);color:var(--brand);box-shadow:0 1px 3px rgba(15,23,42,.12)}
+  .sub-group{margin-top:10px;padding:12px;border:1px dashed var(--line-strong);border-radius:12px;background:var(--card-2)}
+  .sub-group[hidden]{display:none}
+  .row-2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .note{font-size:12px;color:var(--muted);margin-top:6px;line-height:1.55}
+  .note b{color:var(--text-2)}
+  .note.warn{color:var(--warn);background:var(--warn-soft);border:1px solid color-mix(in srgb,var(--warn) 35%,transparent);padding:9px 11px;border-radius:10px;font-weight:600}
+  .note.warn[hidden]{display:none}
+  details.adv{margin-top:4px;border:1px solid var(--line);border-radius:12px;padding:0 12px;background:var(--card-2)}
+  details.adv summary{cursor:pointer;font-size:13px;font-weight:800;padding:11px 0;list-style:none;display:flex;justify-content:space-between;gap:10px}
+  details.adv summary::-webkit-details-marker{display:none}
+  details.adv summary::after{content:"+";color:var(--brand);font-weight:800;font-size:16px;line-height:1}
+  details.adv[open] summary::after{content:"–"}
+  details.adv .body{padding-bottom:12px}
+  details.adv .label-row{margin-top:10px}
+
+  /* results */
+  .hero-result{
+    background:linear-gradient(160deg,var(--brand) 0%,#0b5f59 100%);
+    color:#fff;border-radius:14px;padding:18px;margin-bottom:14px;position:relative;overflow:hidden;
+  }
+  .hero-result::after{
+    content:"";position:absolute;right:-40px;top:-40px;width:150px;height:150px;border-radius:50%;
+    background:radial-gradient(circle,rgba(255,255,255,.18),transparent 70%);
+  }
+  .hero-result.is-zero{background:linear-gradient(160deg,#64748b 0%,#475569 100%)}
+  .hr-label{font-size:12.5px;font-weight:700;opacity:.86;letter-spacing:.01em}
+  .hr-value{font-size:clamp(28px,7vw,38px);font-weight:800;letter-spacing:-.04em;line-height:1.15;margin-top:2px;font-variant-numeric:tabular-nums}
+  .hr-sub{font-size:12.5px;opacity:.92;margin-top:4px;font-weight:600;line-height:1.5}
+  .hr-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+  .hr-box{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.2);border-radius:11px;padding:10px 12px}
+  .hr-box .k{font-size:11.5px;opacity:.86;font-weight:700}
+  .hr-box .v{font-size:17px;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums;margin-top:1px}
+  .hr-box .s{font-size:11.5px;opacity:.85;font-weight:600;line-height:1.45}
+
+  .kv{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .kv-item{background:var(--card-2);border:1px solid var(--line);border-radius:11px;padding:10px 12px}
+  .kv-item .k{font-size:11.5px;color:var(--muted);font-weight:700}
+  .kv-item .v{font-size:15px;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums;margin-top:1px}
+  .kv-item .s{font-size:11px;color:var(--muted);font-weight:600;margin-top:1px;line-height:1.45}
+  .kv-item.full{grid-column:1 / -1}
+  .pos{color:var(--good)}
+  .neg{color:var(--bad)}
+  .res-actions{display:flex;gap:8px;margin-top:12px}
+  .btn{
+    appearance:none;font-family:inherit;font-size:13px;font-weight:700;cursor:pointer;
+    border:1px solid var(--line-strong);background:var(--card);color:var(--text-2);
+    padding:9px 12px;border-radius:10px;flex:1;
+  }
+  .btn:hover{border-color:var(--brand-2);color:var(--brand)}
+  .btn.primary{background:var(--brand);border-color:var(--brand);color:#fff}
+  .btn.primary:hover{filter:brightness(1.06);color:#fff}
+  .toast{
+    position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(8px);
+    background:#111827;color:#fff;font-size:13px;font-weight:700;padding:10px 16px;border-radius:999px;
+    opacity:0;pointer-events:none;transition:.22s;z-index:60;box-shadow:0 8px 24px rgba(0,0,0,.25);
+  }
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+  /* checklist */
+  .checks{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-direction:column;gap:6px}
+  .checks li{display:flex;gap:10px;align-items:flex-start;background:var(--card-2);border:1px solid var(--line);border-radius:11px;padding:9px 11px}
+  .checks .mark{flex:0 0 20px;width:20px;height:20px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;margin-top:1px}
+  .checks li.ok .mark{background:var(--good-soft);color:var(--good)}
+  .checks li.bad .mark{background:var(--bad-soft);color:var(--bad)}
+  .checks li.bad{border-color:color-mix(in srgb,var(--bad) 35%,transparent)}
+  .checks li.info .mark{background:var(--brand-soft);color:var(--brand)}
+  .checks .c-t{font-size:13px;font-weight:800;line-height:1.4}
+  .checks .c-d{font-size:12px;color:var(--muted);line-height:1.5;margin-top:1px}
+
+  /* table */
+  .table-wrap{margin-top:14px;overflow-x:auto;-webkit-overflow-scrolling:touch}
+  table{width:100%;border-collapse:collapse;font-size:13.5px;font-variant-numeric:tabular-nums;min-width:520px}
+  caption{text-align:left;font-size:12.5px;color:var(--muted);padding-bottom:8px}
+  th,td{padding:10px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+  th{font-size:12px;color:var(--muted);font-weight:800;background:var(--card-2);border-bottom:1px solid var(--line-strong)}
+  th:first-child,td:first-child{text-align:left}
+  tbody tr:hover td{background:var(--card-2)}
+  tbody tr.is-target td{background:var(--brand-soft);font-weight:800}
+  tbody tr.is-target td:first-child::after{content:" · 내 월세";font-size:11px;color:var(--brand);font-weight:800}
+  td.num{font-weight:700}
+  .cap-sub{font-size:11.5px;color:var(--muted);margin-top:8px;line-height:1.6}
+
+  /* ad slots */
+  .ad-slot{
+    margin:18px auto;border:1px dashed var(--line-strong);border-radius:12px;
+    background:var(--card);display:flex;align-items:center;justify-content:center;
+    color:var(--muted);font-size:11.5px;font-weight:700;letter-spacing:.02em;text-align:center;
+  }
+  .ad-slot[data-filled="true"]{border:0;background:transparent;padding:0}
+  .ad-banner{max-width:1080px;min-height:100px;padding:10px}
+  .ad-inarticle{min-height:250px}
+  .ad-slot .ad-inner{width:100%}
+
+  /* alternative panel */
+  .alt-panel{border:1px solid var(--brand-2);background:linear-gradient(180deg,var(--brand-soft),var(--card));margin-top:16px}
+  .alt-panel .kv-item{background:var(--card)}
+  .tax-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:8px}
+  .tax-grid .kv-item{background:var(--card)}
+  .alt-verdict{font-size:12.5px;color:var(--text-2);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-top:10px;line-height:1.65;font-weight:600}
+
+  /* aria/affiliate */
+  .affiliate{border:1px solid var(--brand-2);background:linear-gradient(180deg,var(--brand-soft),var(--card))}
+  .aff-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
+  .aff-card{
+    display:flex;flex-direction:column;gap:4px;text-decoration:none;
+    background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;color:var(--text);
+    transition:.15s;
+  }
+  a.aff-card:hover{border-color:var(--brand-2);transform:translateY(-1px)}
+  .aff-card .n{font-size:13.5px;font-weight:800}
+  .aff-card .d{font-size:11.5px;color:var(--muted);line-height:1.45}
+  .aff-card .go{font-size:11.5px;font-weight:800;color:var(--brand);margin-top:4px}
+  .aff-card.soon{border-style:dashed;opacity:.78}
+  .aff-card.soon .go{color:var(--muted)}
+  .aff-note{font-size:11px;color:var(--muted);margin-top:10px;line-height:1.5}
+
+  /* guide */
+  .guide{margin-top:16px}
+  .guide h3{font-size:14px;margin:18px 0 8px;font-weight:800;letter-spacing:-.01em}
+  .guide h3:first-of-type{margin-top:0}
+  .guide p,.guide li{font-size:13.5px;color:var(--text-2);line-height:1.75}
+  .guide ul{padding-left:18px;margin:8px 0}
+  .guide a{color:var(--brand);font-weight:700}
+  .formula{
+    background:var(--card-2);border:1px solid var(--line);border-radius:12px;padding:12px 14px;
+    font-size:13px;font-weight:700;color:var(--text);line-height:1.9;overflow-x:auto;
+  }
+  .formula code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px;color:var(--brand);font-weight:700}
+  .rule-list{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+  .rule-row{display:grid;grid-template-columns:68px minmax(0,1fr) auto;gap:10px;align-items:center;background:var(--card-2);border:1px solid var(--line);border-radius:11px;padding:10px 12px}
+  .rule-row .rate{font-size:15px;font-weight:800;color:var(--brand);font-variant-numeric:tabular-nums}
+  .rule-row .cond{font-size:12.5px;color:var(--text-2);line-height:1.5}
+  .rule-row .cond em{font-style:normal;color:var(--muted);font-weight:700}
+  .rule-row .max{font-size:12.5px;font-weight:800;white-space:nowrap}
+  .rule-row.na .rate{color:var(--muted)}
+  details.qa{border:1px solid var(--line);border-radius:12px;padding:0 14px;margin-bottom:8px;background:var(--card-2)}
+  details.qa summary{cursor:pointer;font-size:13.5px;font-weight:800;padding:12px 0;list-style:none;display:flex;justify-content:space-between;gap:10px}
+  details.qa summary::-webkit-details-marker{display:none}
+  details.qa summary::after{content:"+";color:var(--brand);font-weight:800;font-size:16px;line-height:1}
+  details.qa[open] summary::after{content:"–"}
+  details.qa .body{font-size:13px;color:var(--text-2);line-height:1.75;padding-bottom:12px}
+
+  /* footer */
+  .site-foot{margin:26px 0 40px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:12px;line-height:1.75}
+  .disclaimer{
+    background:var(--warn-soft);border:1px solid color-mix(in srgb,var(--warn) 30%,transparent);
+    color:var(--text-2);border-radius:12px;padding:12px 14px;font-size:12px;line-height:1.7;margin-bottom:14px;
+  }
+  .disclaimer b{color:var(--warn)}
+  .site-foot a{color:var(--brand);font-weight:700;text-decoration:none}
+  .src-list{margin:8px 0 0;padding-left:18px}
+  .src-list li{margin-bottom:3px}
+
+  @media (max-width:900px){
+    .layout{grid-template-columns:minmax(0,1fr)}
+    .results-panel{position:static}
+    .aff-grid{grid-template-columns:1fr 1fr}
+  }
+  /* 모바일: 표 → 카드형으로 전환 */
+  @media (max-width:600px){
+    .table-wrap{overflow:visible}
+    table{min-width:0;font-size:13px}
+    thead{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+    tbody tr{display:block;border:1px solid var(--line);border-radius:12px;background:var(--card-2);padding:10px 12px 6px;margin-bottom:8px}
+    tbody tr.is-target{border-color:var(--brand-2);background:var(--brand-soft)}
+    tbody tr:hover td{background:transparent}
+    tbody td{display:flex;align-items:baseline;justify-content:space-between;gap:14px;border:0;padding:3px 0;white-space:normal;text-align:right}
+    tbody td::before{content:attr(data-label);color:var(--muted);font-size:11.5px;font-weight:700;flex:0 0 auto;text-align:left}
+    tbody td:first-child{font-size:14px;font-weight:800;border-bottom:1px dashed var(--line-strong);margin-bottom:5px;padding:0 0 5px;justify-content:flex-start;gap:8px}
+    tbody td:first-child::before{content:none}
+  }
+  @media (max-width:560px){
+    .wrap{padding:0 12px}
+    .panel{padding:14px;border-radius:14px}
+    .hero{padding:18px 0 2px}
+    .hero p{font-size:13.5px}
+    .kv{grid-template-columns:1fr}
+    .hr-grid{grid-template-columns:1fr}
+    .aff-grid{grid-template-columns:1fr}
+    .row-2{grid-template-columns:1fr}
+    .tax-grid{grid-template-columns:1fr}
+    .head-inner{height:52px}
+    .ad-banner{min-height:80px}
+    .rule-row{grid-template-columns:56px minmax(0,1fr);}
+    .rule-row .max{grid-column:2;}
+    .results-panel{position:static}
+    .seg button{font-size:12px;padding:9px 4px}
+  }
+  @media print{
+    .site-head,.ad-slot,.affiliate,.theme-btn,.res-actions{display:none}
+    body{background:#fff}
+    .panel{box-shadow:none;border-color:#ddd}
+  }
+</style>
+</head>
+<body>
+
+<header class="site-head">
+  <div class="wrap head-inner">
+    <div class="brand"><span class="dot"></span>월세 세액공제 계산기 <span class="yr">2026</span></div>
+    <button class="theme-btn" id="themeBtn" type="button" aria-label="다크 모드 전환" title="다크/라이트 전환">🌙</button>
+  </div>
+</header>
+
+<!-- 애드센스 위치 1: 상단 배너 (728x90 / 모바일 320x100) -->
+<div class="ad-slot ad-banner" data-slot="top">
+  <div class="ad-inner">광고 영역</div>
+</div>
+
+<noscript><div class="wrap" style="padding-top:12px"><p style="background:#fffbeb;border:1px solid #f0c000;border-radius:10px;padding:10px 12px;font-size:13px;font-weight:700;color:#7c4a00">이 계산기는 자바스크립트로 동작합니다. 브라우저에서 자바스크립트를 허용하면 월세 세액공제 환급액이 자동으로 계산됩니다.</p></div></noscript>
+
+<main class="wrap">
+  <section class="hero">
+    <h1>월세·주거비 세액공제 계산기</h1>
+    <p>연간 총급여와 월세액만 넣으면 <b>2026년 귀속 월세 세액공제 환급액</b>이 바로 나옵니다. 무주택 세대주·전입신고·주택 요건을 체크하고, 요건을 못 채우면 <b>월세 현금영수증 소득공제</b> 대안까지 비교해 보세요.</p>
+    <div class="hero-chips">
+      <span class="chip">내 공제율 <b id="chipRate">17%</b></span>
+      <span class="chip">월세 연 한도 <b>1,000만원</b></span>
+      <span class="chip">예상 환급 <b id="chipCredit">1,224,000원</b></span>
+    </div>
+  </section>
+
+  <div class="layout">
+    <!-- 입력 -->
+    <section class="panel" aria-labelledby="inputTitle">
+      <h2 id="inputTitle"><span class="ic">🧾</span>내 조건 입력</h2>
+
+      <div class="field">
+        <div class="label-row">
+          <label class="lbl" for="gross">연간 총급여</label>
+          <span class="hint">비과세 제외 · 세전</span>
+        </div>
+        <div class="input-wrap">
+          <input id="gross" type="number" inputmode="numeric" min="0" step="100000" value="50000000" class="has-unit">
+          <span class="unit">원</span>
+        </div>
+        <div class="chips" role="group" aria-label="총급여 빠른 선택">
+          <button type="button" class="pill" data-gross="35000000" aria-pressed="false">3,500만</button>
+          <button type="button" class="pill" data-gross="45000000" aria-pressed="false">4,500만</button>
+          <button type="button" class="pill" data-gross="50000000" aria-pressed="true">5,000만</button>
+          <button type="button" class="pill" data-gross="55000000" aria-pressed="false">5,500만</button>
+          <button type="button" class="pill" data-gross="65000000" aria-pressed="false">6,500만</button>
+          <button type="button" class="pill" data-gross="80000000" aria-pressed="false">8,000만</button>
+          <button type="button" class="pill" data-gross="90000000" aria-pressed="false">9,000만</button>
+        </div>
+        <div class="note">공제율은 <b>총급여</b>와 <b>종합소득금액</b>을 함께 봅니다. 총급여 5,500만원 이하 · 종합소득금액 4,500만원 이하 → <b>17%</b>, 총급여 8,000만원 이하 · 종합소득금액 7,000만원 이하 → <b>15%</b>.</div>
+      </div>
+
+      <div class="field">
+        <div class="label-row">
+          <span class="lbl">종합소득금액</span>
+          <span class="hint">근로소득 외 소득 포함</span>
+        </div>
+        <div class="seg" role="group" aria-label="종합소득금액 입력 방식">
+          <button type="button" id="incomeWage" aria-pressed="true">근로소득만 (자동 계산)</button>
+          <button type="button" id="incomeDirect" aria-pressed="false">종합소득금액 직접 입력</button>
+        </div>
+        <div class="sub-group" id="groupWage">
+          <div class="note" id="wageNote" style="margin-top:0">종합소득금액을 계산합니다.</div>
+        </div>
+        <div class="sub-group" id="groupDirect" hidden>
+          <div class="input-wrap">
+            <input id="totalIncome" type="number" inputmode="numeric" min="0" step="100000" value="37750000" class="has-unit" aria-label="종합소득금액">
+            <span class="unit">원</span>
+          </div>
+          <div class="note">근로소득금액(총급여 − 근로소득공제)에 사업·금융·임대 등 다른 소득을 합한 금액입니다. 총급여가 5,500만원 이하여도 종합소득금액이 4,500만원을 넘으면 15%가 적용됩니다.</div>
+        </div>
+      </div>
+
+      <div class="field">
+        <div class="label-row">
+          <span class="lbl">월세액</span>
+          <span class="hint">보증금 제외 · 월세·사글세</span>
+        </div>
+        <div class="seg" role="group" aria-label="월세액 입력 방식">
+          <button type="button" id="rentMonthly" aria-pressed="true">월 납입액 × 개월 수</button>
+          <button type="button" id="rentAnnual" aria-pressed="false">연간 합계 직접 입력</button>
+        </div>
+        <div class="sub-group" id="groupRentMonthly">
+          <div class="row-2">
+            <div>
+              <div class="label-row"><label class="lbl" for="monthlyRent">월 납입액</label></div>
+              <div class="input-wrap">
+                <input id="monthlyRent" type="number" inputmode="numeric" min="0" step="10000" value="600000" class="has-unit">
+                <span class="unit">원</span>
+              </div>
+            </div>
+            <div>
+              <div class="label-row"><label class="lbl" for="months">납입 개월 수</label></div>
+              <div class="input-wrap">
+                <input id="months" type="number" inputmode="numeric" min="0" max="12" step="1" value="12" class="has-unit">
+                <span class="unit">개월</span>
+              </div>
+            </div>
+          </div>
+          <div class="chips" role="group" aria-label="월세 빠른 선택">
+            <button type="button" class="pill" data-rent="400000" aria-pressed="false">월 40만</button>
+            <button type="button" class="pill" data-rent="600000" aria-pressed="true">월 60만</button>
+            <button type="button" class="pill" data-rent="800000" aria-pressed="false">월 80만</button>
+            <button type="button" class="pill" data-rent="1000000" aria-pressed="false">월 100만</button>
+            <button type="button" class="pill" data-months="6" aria-pressed="false">6개월</button>
+            <button type="button" class="pill" data-months="12" aria-pressed="true">12개월</button>
+          </div>
+        </div>
+        <div class="sub-group" id="groupRentAnnual" hidden>
+          <div class="input-wrap">
+            <input id="annualRentInput" type="number" inputmode="numeric" min="0" step="100000" value="7200000" class="has-unit" aria-label="연간 월세액 합계">
+            <span class="unit">원</span>
+          </div>
+          <div class="note">1년 동안 실제로 낸 월세 합계입니다. 연중 입주·퇴거했다면 그해에 지급한 기간분만 적으세요.</div>
+        </div>
+        <div class="note" id="rentNote">연간 월세액 <b>7,200,000원</b></div>
+      </div>
+
+      <div class="field">
+        <div class="label-row">
+          <span class="lbl">임차 주택 요건</span>
+          <span class="hint">면적 또는 기준시가 중 하나</span>
+        </div>
+        <div class="row-2">
+          <div>
+            <div class="label-row"><label class="lbl" for="area">전용면적</label></div>
+            <div class="input-wrap">
+              <input id="area" type="number" inputmode="decimal" min="0" step="1" value="60" class="has-unit">
+              <span class="unit">㎡</span>
+            </div>
+          </div>
+          <div>
+            <div class="label-row"><label class="lbl" for="cv">기준시가</label></div>
+            <div class="input-wrap">
+              <input id="cv" type="number" inputmode="numeric" min="0" step="1000" value="30000" class="has-unit">
+              <span class="unit">만원</span>
+            </div>
+          </div>
+        </div>
+        <div class="label-row" style="margin-top:10px"><label class="lbl" for="areaRule">적용 면적 기준</label></div>
+        <select id="areaRule">
+          <option value="85" selected>85㎡ 이하 — 수도권·도시지역 (국민주택규모)</option>
+          <option value="100">100㎡ 이하 — 수도권 외 읍·면 / 기본공제대상 자녀·손자녀 3명 이상</option>
+        </select>
+        <div class="note" id="houseNote">주택 요건을 확인합니다.</div>
+        <div class="note">기준시가 4억 원 = <b>40,000만원</b>. 기준시가는 임대차계약 체결일 기준이며, 주거용 오피스텔·고시원도 포함됩니다.</div>
+      </div>
+
+      <div class="field">
+        <div class="label-row"><label class="lbl" for="houseStatus">무주택 세대주 여부 (12월 31일 기준)</label></div>
+        <select id="houseStatus">
+          <option value="head" selected>무주택 세대주 (또는 세대주의 배우자)</option>
+          <option value="member">무주택 세대원 (세대주가 주택 관련 공제를 받지 않음)</option>
+          <option value="no">유주택자 또는 세대에 주택 보유자 있음</option>
+        </select>
+        <div class="label-row" style="margin-top:10px"><label class="lbl" for="movedIn">전입신고 (계약서 주소 = 등본 주소)</label></div>
+        <select id="movedIn">
+          <option value="yes" selected>예 — 임대차계약서 주소지로 전입신고 완료</option>
+          <option value="no">아니오 — 전입신고 안 함 또는 주소 불일치</option>
+        </select>
+        <div class="label-row" style="margin-top:10px"><label class="lbl" for="contract">임대차계약 명의</label></div>
+        <select id="contract">
+          <option value="yes" selected>본인 또는 기본공제대상자(배우자·부양가족) 명의</option>
+          <option value="no">그 밖의 사람 명의 (예: 부모·자녀 명의)</option>
+        </select>
+      </div>
+
+      <details class="adv">
+        <summary>현금영수증 소득공제 대안 계산 (선택)</summary>
+        <div class="body">
+          <div class="label-row"><label class="lbl" for="otherUsage">월세를 제외한 연간 카드·현금영수증 사용액</label></div>
+          <div class="input-wrap">
+            <input id="otherUsage" type="number" inputmode="numeric" min="0" step="100000" value="10000000" class="has-unit">
+            <span class="unit">원</span>
+          </div>
+          <div class="label-row"><label class="lbl" for="children">기본공제대상 자녀 수 (2026년 카드 소득공제 한도)</label></div>
+          <select id="children">
+            <option value="0" selected>없음 — 기본한도 300만원 (총급여 7,000만원 초과 250만원)</option>
+            <option value="1">1명 — 350만원 (총급여 7,000만원 초과 275만원)</option>
+            <option value="2">2명 이상 — 400만원 (총급여 7,000만원 초과 300만원)</option>
+          </select>
+          <div class="note">월세 현금영수증을 카드 사용액에 더한다고 가정합니다. 다른 사용액은 모두 신용카드(공제율 15%)로 가정하고, 전통시장·대중교통·문화체육 추가공제와 배우자·부양가족 사용액 합산은 반영하지 않은 단순 추정입니다.</div>
+        </div>
+      </details>
+    </section>
+
+    <!-- 결과 -->
+    <section class="panel results-panel" id="results" aria-live="polite" aria-labelledby="resTitle">
+      <h2 id="resTitle"><span class="ic">📊</span>계산 결과</h2>
+
+      <div class="hero-result" id="heroBox">
+        <div class="hr-label" id="heroLabel">예상 월세 세액공제 환급액 (연간)</div>
+        <div class="hr-value" id="heroValue">1,224,000원</div>
+        <div class="hr-sub" id="heroSub">공제대상 월세 7,200,000원 × 17%</div>
+        <div class="hr-grid">
+          <div class="hr-box">
+            <div class="k">적용 공제율</div>
+            <div class="v" id="heroRate">17%</div>
+            <div class="s" id="heroRateSub">총급여 5,500만원 이하 · 종합소득금액 4,500만원 이하</div>
+          </div>
+          <div class="hr-box">
+            <div class="k">월 환산 절세액</div>
+            <div class="v" id="heroMonthly">102,000원</div>
+            <div class="s">연간 공제액 ÷ 12개월</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="kv" id="kvGrid">
+        <div class="kv-item">
+          <div class="k">연간 월세액</div>
+          <div class="v" id="vRent">7,200,000원</div>
+          <div class="s" id="sRent">월 600,000원 × 12개월</div>
+        </div>
+        <div class="kv-item">
+          <div class="k">공제대상 월세액 (연 1,000만원 한도)</div>
+          <div class="v" id="vCreditRent">7,200,000원</div>
+          <div class="s" id="sCreditRent">한도 여유 2,800,000원</div>
+        </div>
+        <div class="kv-item">
+          <div class="k">예상 세액공제액 (연간)</div>
+          <div class="v" id="vCredit">1,224,000원</div>
+          <div class="s" id="sCredit">공제대상 월세 × 17%</div>
+        </div>
+        <div class="kv-item">
+          <div class="k">종합소득금액</div>
+          <div class="v" id="vTotalIncome">37,750,000원</div>
+          <div class="s" id="sTotalIncome">근로소득공제 12,250,000원 차감 (근로소득만 추정)</div>
+        </div>
+        <div class="kv-item">
+          <div class="k">한도 초과분</div>
+          <div class="v" id="vOver">0원</div>
+          <div class="s" id="sOver">연 월세 1,000만원까지 공제 대상</div>
+        </div>
+        <div class="kv-item">
+          <div class="k">최대 공제액 (내 공제율 기준)</div>
+          <div class="v" id="vMax">1,700,000원</div>
+          <div class="s" id="sMax">월세 1,000만원 × 17%</div>
+        </div>
+      </div>
+
+      <h3 class="sub-h">요건 체크리스트</h3>
+      <ul class="checks" id="checks"></ul>
+      <div class="note warn" id="warnBox" hidden></div>
+
+      <div class="res-actions">
+        <button type="button" class="btn primary" id="copyBtn">결과 요약 복사</button>
+        <button type="button" class="btn" id="resetBtn">초기화</button>
+      </div>
+      <p class="cap-sub" id="calcBasis">계산 기준: 조세특례제한법 제95조의2(시행 2026. 9. 18.), 같은 법 시행령 제95조. 2026년 귀속(2026년 지급 월세) 연말정산 기준.</p>
+    </section>
+  </div>
+
+  <!-- 시나리오 -->
+  <section class="panel" style="margin-top:16px" aria-labelledby="scenTitle">
+    <h2 id="scenTitle"><span class="ic">📈</span>연 월세액별 예상 세액공제액</h2>
+    <div class="table-wrap">
+      <table>
+        <caption id="scenCaption">적용 공제율 17% 기준 · 공제대상 월세는 연 1,000만원 한도</caption>
+        <thead>
+          <tr>
+            <th scope="col">연 월세액</th>
+            <th scope="col">공제대상 월세액</th>
+            <th scope="col">예상 세액공제액</th>
+            <th scope="col">월 환산 절세액</th>
+          </tr>
+        </thead>
+        <tbody id="scenBody">
+          <tr><td>6,000,000원</td><td data-label="공제대상 월세액">6,000,000원</td><td data-label="예상 세액공제액" class="num">1,020,000원</td><td data-label="월 환산 절세액">85,000원</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="cap-sub" id="scenFoot">요건(주택·무주택 세대주·전입신고 등)을 충족하는 경우의 세액공제액입니다. 세액공제는 종합소득산출세액을 넘을 수 없습니다.</p>
+  </section>
+
+  <!-- 애드센스 위치 2: 본문 중간 (인아티클) -->
+  <div class="ad-slot ad-inarticle" data-slot="inarticle">
+    <div class="ad-inner">광고 영역</div>
+  </div>
+
+  <!-- 대안: 월세 현금영수증 소득공제 -->
+  <section class="panel alt-panel" aria-labelledby="altTitle">
+    <h2 id="altTitle"><span class="ic">🧾</span>대안: 월세 현금영수증 소득공제</h2>
+    <p class="note" style="margin-top:-6px">월세 세액공제 요건을 못 채우거나, 세액공제 대신 선택할 수 있는 방법입니다. 집주인 동의 없이 <b>홈택스·손택스 → '주택임차료(월세) 현금영수증 발급 신청'</b>으로 계약서·이체 내역을 첨부해 발급받을 수 있고, 현금영수증 사용분은 공제율 <b>30%</b>로 신용카드 등 사용금액 소득공제에 합산됩니다. 같은 월세를 세액공제와 <b>중복 적용할 수는 없습니다</b>.</p>
+
+    <div class="kv" id="altGrid">
+      <div class="kv-item">
+        <div class="k">최저사용금액 (총급여의 25%)</div>
+        <div class="v" id="altThreshold">12,500,000원</div>
+        <div class="s">이 금액을 넘는 사용액부터 공제</div>
+      </div>
+      <div class="kv-item">
+        <div class="k">반영 시 예상 소득공제액 (연간)</div>
+        <div class="v" id="altTotal">0원</div>
+        <div class="s" id="altTotalSub">기본한도 3,000,000원 적용</div>
+      </div>
+      <div class="kv-item">
+        <div class="k">월세 현금영수증으로 늘어나는 소득공제</div>
+        <div class="v" id="altInc">0원</div>
+        <div class="s">월세 외 사용액에 월세를 더했을 때 증가분</div>
+      </div>
+      <div class="kv-item">
+        <div class="k">신용카드 등 소득공제 기본한도</div>
+        <div class="v" id="altLimit">3,000,000원</div>
+        <div class="s" id="altLimitSub">총급여 7,000만원 이하 · 자녀 없음</div>
+      </div>
+    </div>
+
+    <div class="tax-grid">
+      <div class="kv-item">
+        <div class="k">절세 추정 · 세율 6% 가정</div>
+        <div class="v" id="tax6">0원</div>
+        <div class="s">지방소득세 10% 포함</div>
+      </div>
+      <div class="kv-item">
+        <div class="k">절세 추정 · 세율 15% 가정</div>
+        <div class="v" id="tax15">0원</div>
+        <div class="s">지방소득세 10% 포함</div>
+      </div>
+      <div class="kv-item">
+        <div class="k">절세 추정 · 세율 24% 가정</div>
+        <div class="v" id="tax24">0원</div>
+        <div class="s">지방소득세 10% 포함</div>
+      </div>
+    </div>
+
+    <div class="alt-verdict" id="altVerdict">세액공제와 비교 결과가 표시됩니다.</div>
+    <div class="note">※ 소득공제는 과세표준(소득)을 줄이는 방식이라 실제 절세액은 적용 한계세율과 다른 공제에 따라 달라집니다. 2026년 사용분부터 신용카드 등 소득공제 기본한도는 자녀 수에 따라 늘어납니다(총급여 7,000만원 이하 300·350·400만원, 7,000만원 초과 250·275·300만원). 전통시장·대중교통·문화체육 사용분 추가공제는 반영하지 않았습니다.</div>
+  </section>
+
+  <!-- 관련 자료 · 제휴 -->
+  <section class="panel affiliate" style="margin-top:16px" aria-labelledby="affTitle">
+    <h2 id="affTitle"><span class="ic">📎</span>연말정산 준비 자료</h2>
+    <!--
+      제휴·부가 자료 자리입니다.
+      - 크몽 연말정산 전자책·엑셀(#927770, #935285)은 승인 대기 중이므로 승인 후 링크로 교체하세요.
+      - 외부 링크는 target="_blank" rel="noopener" 를 유지하세요.
+    -->
+    <div class="aff-grid">
+      <div class="aff-card soon">
+        <span class="n">연말정산 전자책 · 엑셀 (크몽)</span>
+        <span class="d">소득·공제 항목별 정리 시트와 실전 가이드 — 준비 중입니다.</span>
+        <span class="go">곧 공개</span>
+      </div>
+      <a class="aff-card" href="https://blog.naver.com/aimmingq/224518442006" target="_blank" rel="noopener noreferrer">
+        <span class="n">연말정산 미리보기 5분 활용법 (블로그)</span>
+        <span class="d">홈택스 연말정산 미리보기 마감 전에 확인할 공제 항목 정리.</span>
+        <span class="go">블로그에서 보기 →</span>
+      </a>
+      <a class="aff-card" href="../">
+        <span class="n">수아빈스튜디오 실용 웹툴 모음</span>
+        <span class="d">공모주 균등배정 수익 계산기 등 다른 무료 계산기도 함께 써 보세요.</span>
+        <span class="go">웹툴 모음으로 →</span>
+      </a>
+    </div>
+    <p class="aff-note">이 영역은 관련 자료·제휴 링크 자리입니다. 외부 링크를 통해 상품을 구매하면 사이트 운영자가 일정 수수료를 받을 수 있으며, 이용자에게 추가 비용은 없습니다.</p>
+  </section>
+
+  <!-- 해설 -->
+  <section class="panel guide" aria-labelledby="guideTitle">
+    <h2 id="guideTitle"><span class="ic">📚</span>계산 공식과 읽는 법</h2>
+
+    <h3>1. 계산 공식</h3>
+    <div class="formula">
+      공제대상 월세액 = <code>min(연간 월세액, 1,000만원)</code><br>
+      세액공제액 = <code>공제대상 월세액 × 공제율(17% 또는 15%)</code>
+    </div>
+    <p>예) 총급여 5,000만원(근로소득만) · 월세 60만원 × 12개월 = 720만원이면 종합소득금액은 3,775만원으로 4,500만원 이하이므로 17%가 적용되어 <b>720만원 × 17% = 1,224,000원</b>(월 환산 102,000원)입니다. 월세액이 연 1,000만원을 넘으면 1,000만원까지만 공제 대상에 들어갑니다.</p>
+
+    <h3>2. 2026년 귀속 공제율 · 소득 기준</h3>
+    <div class="rule-list">
+      <div class="rule-row">
+        <span class="rate">17%</span>
+        <span class="cond">총급여 5,500만원 이하 <em>+</em> 종합소득금액 4,500만원 이하</span>
+        <span class="max">최대 170만원</span>
+      </div>
+      <div class="rule-row">
+        <span class="rate">15%</span>
+        <span class="cond">총급여 5,500만원 초과 ~ 8,000만원 이하 <em>+</em> 종합소득금액 7,000만원 이하</span>
+        <span class="max">최대 150만원</span>
+      </div>
+      <div class="rule-row na">
+        <span class="rate">대상 아님</span>
+        <span class="cond">총급여 8,000만원 초과 또는 종합소득금액 7,000만원 초과</span>
+        <span class="max">0원</span>
+      </div>
+    </div>
+    <p>총급여가 5,500만원 이하라도 종합소득금액이 4,500만원을 넘으면 15%가 적용됩니다. 최대 공제액은 월세 1,000만원 × 17% = 170만원, 15% = 150만원이며, 실제 공제액은 종합소득산출세액을 넘을 수 없습니다.</p>
+
+    <h3>3. 요건 5가지</h3>
+    <ul>
+      <li><b>무주택 세대주</b> — 과세기간 종료일(12월 31일) 현재 주택을 소유하지 않은 세대의 세대주. 세대주가 월세 세액공제·주택청약저축 소득공제·주택임차차입금 원리금상환액·장기주택저당차입금 이자상환액 공제를 받지 않으면 세대원도 가능합니다. 무주택 여부는 배우자(생계를 달리해도 같은 세대)와 같은 주소에서 생계를 같이하는 직계존비속·형제자매까지 함께 봅니다.</li>
+      <li><b>임차 주택</b> — 국민주택규모(전용 85㎡ 이하, 수도권 및 도시지역 외 100㎡ 이하)이거나 기준시가 4억원 이하 중 하나만 충족하면 됩니다. 2026년부터 기본공제대상 자녀·손자녀 3명 이상이면 100㎡ 이하까지 인정됩니다. 주거용 오피스텔·고시원도 포함되고, 기준시가는 임대차계약 체결일 기준입니다.</li>
+      <li><b>전입신고</b> — 임대차계약증서의 주소지와 주민등록표 등본의 주소지가 같아야 하고, 근로자 본인이 실제 거주해야 합니다.</li>
+      <li><b>계약 명의</b> — 본인 또는 기본공제대상자(배우자·직계존비속 등) 명의로 임대차계약을 체결해야 합니다.</li>
+      <li><b>증빙</b> — 연말정산 때 회사에 주민등록표등본, 임대차계약증서 사본, 계좌이체 영수증 등 월세액 지급 증빙을 제출합니다.</li>
+    </ul>
+
+    <h3>4. 2026년 달라진 점</h3>
+    <ul>
+      <li><b>맞벌이 주말부부 각자 공제</b> — 2026년 1월 1일 이후 지급한 월세부터 세대주가 공제를 받더라도, 주소지가 서로 다른 시·군·구에 있는 무주택 맞벌이 배우자 본인이 낸 월세에 대해 각자 공제받을 수 있습니다. 부부 합산 월세액 연 1,000만원 한도이며, 총급여 8,000만원 이하·세대주와 다른 시군구 거주·배우자와 동거하는 직계존비속 등이 무주택자일 것 등의 요건이 있습니다.</li>
+      <li><b>다자녀 면적 기준 완화</b> — 기본공제대상 자녀·손자녀가 3명 이상이면 공제 대상 주택 면적이 100㎡ 이하로 넓어졌습니다.</li>
+      <li><b>신용카드 등 소득공제 한도 확대</b> — 2026년 사용분부터 기본한도가 자녀 수에 따라 커집니다(총급여 7,000만원 이하 300만 → 1명 350만 → 2명 이상 400만원, 7,000만원 초과 250만 → 275만 → 300만원). 월세 현금영수증 소득공제에도 이 한도가 적용됩니다.</li>
+    </ul>
+
+    <h3>5. 월세 세액공제 vs 월세 현금영수증 소득공제</h3>
+    <div class="rule-list">
+      <div class="rule-row">
+        <span class="rate">세액공제</span>
+        <span class="cond"><b>산출세액에서 직접 차감</b> · 월세의 17%·15% · 연 1,000만원 한도 · 무주택 세대주 등 요건 충족 필요 · 표준세액공제 13만원과 택일</span>
+        <span class="max">최대 170만원</span>
+      </div>
+      <div class="rule-row">
+        <span class="rate">현금영수증</span>
+        <span class="cond"><b>과세표준(소득)에서 차감</b> · 현금영수증 30% · 총급여 25% 초과분 · 기본한도(300~400만원) 내 · 요건 제한 없음</span>
+        <span class="max">세율만큼 절세</span>
+      </div>
+    </div>
+    <p>두 방법은 <b>같은 월세에 중복 적용할 수 없습니다</b>. 세액공제 요건을 충족하면 일반적으로 세액공제가 유리합니다. 다만 월세 세액공제를 신청하면 표준세액공제 13만원은 받을 수 없으므로, 다른 특별세액공제(보험료·의료비·교육비 등)를 신청하지 않아 표준세액공제를 받고 있었다면 유리한 쪽을 선택하세요.</p>
+
+    <h3>6. 2027년 개정 예고 (참고)</h3>
+    <p>2026년 12월 2일 국회 본회의를 통과한 세법 개정안(공포 전)에는 월세 세액공제 한도 상향과 청년 공제율 신설 등이 포함되어 있습니다. 적용 시기는 2027년 1월 1일 이후 지급하는 월세분부터로 예고되어 있어, 2026년에 지급한 월세로 하는 이 계산(2027년 초 연말정산)에는 현행 기준이 적용됩니다. 확정·공포 후 다음 갱신에 반영합니다.</p>
+
+    <h3>자주 묻는 질문</h3>
+    <details class="qa" open>
+      <summary>월세 세액공제는 얼마까지 돌려받나요?</summary>
+      <div class="body">연간 지급한 월세액 중 최대 1,000만원까지 공제 대상입니다. 총급여 5,500만원 이하(종합소득금액 4,500만원 이하)는 17%로 최대 170만원, 총급여 5,500만원 초과~8,000만원 이하(종합소득금액 7,000만원 이하)는 15%로 최대 150만원입니다. 실제 공제액은 종합소득산출세액을 넘을 수 없습니다.</div>
+    </details>
+    <details class="qa">
+      <summary>총급여가 8,000만원을 넘으면 아예 못 받나요?</summary>
+      <div class="body">월세 세액공제는 받을 수 없습니다. 대신 월세에 대해 현금영수증을 발급받아 신용카드 등 사용금액 소득공제에 넣을 수 있습니다. 집주인 동의 없이 홈택스·손택스에서 임대차계약서와 이체 내역을 첨부해 주택임차료 현금영수증을 신청하면 되고, 현금영수증 공제율은 30%(총급여의 25% 초과분, 기본한도 내)입니다.</div>
+    </details>
+    <details class="qa">
+      <summary>전입신고를 안 했으면 월세 세액공제를 못 받나요?</summary>
+      <div class="body">네, 받을 수 없습니다. 임대차계약증서의 주소지와 주민등록표 등본의 주소지가 같아야 하고, 근로자 본인이 그 집에 실제 거주해야 합니다. 타지에 사는 자녀의 월세를 부모가 내는 경우처럼 부모가 그 주소지에 전입신고하지 않았다면 공제되지 않습니다.</div>
+    </details>
+    <details class="qa">
+      <summary>주택 면적과 기준시가 기준은 어떻게 되나요?</summary>
+      <div class="body">국민주택규모(전용면적 85㎡ 이하, 수도권 외 도시지역이 아닌 읍·면 지역은 100㎡ 이하)이거나 기준시가 4억원 이하인 주택 중 하나만 충족하면 됩니다. 2026년부터 기본공제대상 자녀·손자녀가 3명 이상이면 100㎡ 이하까지 인정됩니다. 주거용 오피스텔과 고시원도 포함되며, 기준시가는 임대차계약 체결일을 기준으로 판단합니다.</div>
+    </details>
+    <details class="qa">
+      <summary>세대원이나 맞벌이 주말부부도 각자 받을 수 있나요?</summary>
+      <div class="body">세대주가 월세 세액공제·주택청약저축 소득공제·주택임차차입금 원리금상환액·장기주택저당차입금 이자상환액 공제를 받지 않으면 무주택 세대원도 받을 수 있습니다. 2026년 1월 1일 이후 지급한 월세부터는 주소지가 서로 다른 시·군·구에 있는 무주택 맞벌이 부부(주말부부)가 각자 공제를 받을 수 있고, 부부 합산 월세액 연 1,000만원이 한도입니다.</div>
+    </details>
+    <details class="qa">
+      <summary>월세 세액공제와 현금영수증 소득공제를 같이 받을 수 있나요?</summary>
+      <div class="body">아니요. 같은 월세에 대해 월세 세액공제와 신용카드 등 사용금액 소득공제(현금영수증)는 중복 적용할 수 없어 하나만 선택해야 합니다. 세액공제 요건을 충족하면 일반적으로 세액공제가 더 유리하지만, 요건을 충족하지 못하면 현금영수증 소득공제가 대안이 됩니다.</div>
+    </details>
+    <details class="qa">
+      <summary>세액공제를 받으면 표준세액공제 13만원은 못 받나요? 어떤 서류가 필요한가요?</summary>
+      <div class="body">월세 세액공제나 특별세액공제·특별소득공제를 신청하면 표준세액공제 연 13만원은 적용되지 않으므로, 유리한 쪽을 선택해야 합니다. 연말정산 때 회사에 주민등록표등본, 임대차계약증서 사본, 계좌이체 영수증 등 월세액 지급 증빙 서류를 제출합니다.</div>
+    </details>
+
+    <h3>출처 및 근거 법령</h3>
+    <ul class="src-list">
+      <li><a href="https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=239025&amp;mi=2304" target="_blank" rel="noopener noreferrer">국세청 연말정산 종합 안내 — 월세액 세액공제</a></li>
+      <li><a href="https://call.nts.go.kr/call/qna/selectQnaInfo.do?ctgId=CTG11906&amp;mi=1318" target="_blank" rel="noopener noreferrer">국세청 자주묻는 Q&amp;A — 월세세액공제</a></li>
+      <li><a href="https://www.law.go.kr/LSW/lsLinkCommonInfo.do?lsJoLnkSeq=1031942133" target="_blank" rel="noopener noreferrer">국가법령정보센터 — 조세특례제한법 제95조의2(월세액에 대한 세액공제)</a></li>
+      <li><a href="https://www.law.go.kr/lsLinkProc.do?joNo=009500&amp;lsClsCd=L&amp;lsNm=%EC%A1%B0%EC%84%B8%ED%8A%B9%EB%A1%80%EC%A0%9C%ED%95%9C%EB%B2%95+%EC%8B%9C%ED%96%89%EB%A0%B9&amp;mode=11" target="_blank" rel="noopener noreferrer">국가법령정보센터 — 조세특례제한법 시행령 제95조(월세 세액공제)</a></li>
+      <li><a href="https://www.law.go.kr/lsLinkCommonInfo.do?chrClsCd=010202&amp;lsJoLnkSeq=1029617915" target="_blank" rel="noopener noreferrer">국가법령정보센터 — 조세특례제한법 제126조의2(신용카드 등 사용금액에 대한 소득공제)</a></li>
+      <li><a href="https://www.law.go.kr/lsLinkProc.do?joNo=004700&amp;lsClsCd=L&amp;lsNm=%EC%86%8C%EB%93%9D%EC%84%B8%EB%B2%95&amp;mode=11" target="_blank" rel="noopener noreferrer">국가법령정보센터 — 소득세법 제47조(근로소득공제)</a></li>
+      <li><a href="https://www.nts.go.kr/nts/na/ntt/selectNttInfo.do?mi=&amp;nttSn=1348212" target="_blank" rel="noopener noreferrer">국세청 보도참고 — 자주 하는 연말정산 실수! 오답노트(2026. 1. 23.)</a></li>
+    </ul>
+  </section>
+
+  <!-- 애드센스 위치 3: 하단 배너 (본문 종료 후) -->
+  <div class="ad-slot ad-banner" data-slot="bottom">
+    <div class="ad-inner">광고 영역</div>
+  </div>
+
+  <footer class="site-foot">
+    <div class="disclaimer">
+      <b>세금 유의</b> · 이 페이지는 2026년 귀속(2026년에 지급한 월세, 2027년 초 연말정산) 기준의 참고용 추정 도구입니다. 실제 공제 여부와 금액은 소득·세대·주택 요건, 종합소득산출세액, 회사 연말정산 처리에 따라 달라질 수 있으며, 최종 판단과 책임은 이용자 본인에게 있습니다. 신청 전 국세청 안내와 확정된 세법을 함께 확인하세요.
+    </div>
+    <p>기준: 조세특례제한법 제95조의2(시행 2026. 9. 18.) · 같은 법 시행령 제95조(시행 2026. 12. 3.) · 조세특례제한법 제126조의2 · 소득세법 제47조·제59조의4. 2026년 귀속 연말정산 기준이며, 세법 개정 시 달라질 수 있습니다.</p>
+    <p><a href="../">← 수아빈스튜디오 실용 웹툴 모음</a></p>
+  </footer>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite">복사되었습니다</div>
+
+<script>
+(function () {
+  "use strict";
+
+  /* ───────── 테마 ───────── */
+  var root = document.documentElement;
+  var themeBtn = document.getElementById("themeBtn");
+  function applyTheme(t) {
+    if (t === "dark" || t === "light") { root.setAttribute("data-theme", t); }
+    else { root.removeAttribute("data-theme"); }
+    var dark = t === "dark" || (t !== "light" && window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches);
+    themeBtn.textContent = dark ? "☀️" : "🌙";
+    themeBtn.setAttribute("aria-label", dark ? "라이트 모드로 전환" : "다크 모드로 전환");
+  }
+  var savedTheme = null;
+  try { savedTheme = localStorage.getItem("rent-tax-credit-theme"); } catch (e) {}
+  applyTheme(savedTheme);
+  themeBtn.addEventListener("click", function () {
+    var isDark = root.getAttribute("data-theme") === "dark" ||
+      (!root.getAttribute("data-theme") && window.matchMedia("(prefers-color-scheme: dark)").matches);
+    var next = isDark ? "light" : "dark";
+    applyTheme(next);
+    try { localStorage.setItem("rent-tax-credit-theme", next); } catch (e) {}
+  });
+
+  /* ───────── 유틸 ───────── */
+  var $ = function (id) { return document.getElementById(id); };
+  function n(id) {
+    var v = parseFloat($(id).value);
+    return isFinite(v) ? v : 0;
+  }
+  function won(v) {
+    var r = Math.round(Math.abs(v));
+    return (v < 0 ? "-" : "") + r.toLocaleString("ko-KR") + "원";
+  }
+  function manwon(v) { /* 원 → 만원 단위 표기 */
+    var m = v / 10000;
+    return (Math.round(m * 100) / 100).toLocaleString("ko-KR") + "만원";
+  }
+  function areaTxt(v) {
+    var r = Math.round(v * 100) / 100;
+    return (Math.abs(r - Math.round(r)) < 0.005 ? String(Math.round(r)) : String(r)) + "㎡";
+  }
+  function cvTxt(man) {
+    var eok = man / 10000;
+    var e = Math.round(eok * 100) / 100;
+    if (man <= 0) return "미입력";
+    return (Math.abs(e - Math.round(e)) < 0.005 ? Math.round(e).toLocaleString("ko-KR") : e.toLocaleString("ko-KR")) + "억원";
+  }
+
+  /* ───────── 법령 상수 (2026년 귀속) ───────── */
+  var CAP = 10000000;                 // 월세액 연 1,000만원 한도 (조특법 §95의2①)
+  var SALARY_LIMIT = 80000000;        // 총급여 8,000만원 이하
+  var INCOME_LIMIT = 70000000;        // 종합소득금액 7,000만원 이하
+  var HIGH_SALARY = 55000000;         // 17% 구간 총급여 5,500만원 이하
+  var HIGH_INCOME = 45000000;         // 17% 구간 종합소득금액 4,500만원 이하
+  var CV_LIMIT = 40000;               // 기준시가 4억원 = 40,000만원
+  var RATE_CARD = 0.15;               // 신용카드 사용분 15%
+  var RATE_CASH = 0.30;               // 현금영수증·직불 30%
+  var THRESHOLD_PCT = 0.25;           // 최저사용금액 = 총급여의 25%
+
+  /* ───────── 상태 ───────── */
+  var incomeMode = "wage";   // wage | direct
+  var rentMode = "monthly";  // monthly | annual
+  var lastSummary = "";
+  var lastCalc = null;
+
+  /* ───────── 계산 함수 ───────── */
+  function earnedIncomeDeduction(g) {
+    if (!(g > 0)) return 0;
+    var d;
+    if (g <= 5000000) d = g * 0.7;
+    else if (g <= 15000000) d = 3500000 + (g - 5000000) * 0.4;
+    else if (g <= 45000000) d = 7500000 + (g - 15000000) * 0.15;
+    else if (g <= 100000000) d = 12000000 + (g - 45000000) * 0.05;
+    else d = 14750000 + (g - 100000000) * 0.02;
+    return Math.min(d, 20000000, g);
+  }
+
+  function cardLimit(gross, children) {
+    var over70 = gross > 70000000;
+    if (!over70) {
+      if (children >= 2) return 4000000;
+      if (children === 1) return 3500000;
+      return 3000000;
+    }
+    if (children >= 2) return 3000000;
+    if (children === 1) return 2750000;
+    return 2500000;
+  }
+
+  function cashReceiptDeduction(otherUsage, rentCash, gross, children) {
+    var threshold = gross * THRESHOLD_PCT;
+    var cc = Math.max(0, otherUsage);
+    var cash = Math.max(0, rentCash);
+    var raw;
+    if (cc >= threshold) raw = (cc - threshold) * RATE_CARD + cash * RATE_CASH;
+    else if (cc + cash <= threshold) raw = 0;
+    else raw = (cc + cash - threshold) * RATE_CASH;
+    var limit = cardLimit(gross, children);
+    return {
+      threshold: threshold,
+      raw: raw,
+      limit: limit,
+      deduction: Math.max(0, Math.min(raw, limit))
+    };
+  }
+
+  function collect() {
+    var s = {};
+    s.gross = Math.max(0, n("gross"));
+    s.incomeMode = incomeMode;
+    s.earnedDed = earnedIncomeDeduction(s.gross);
+    s.estIncome = Math.max(0, s.gross - s.earnedDed);
+    s.totalIncome = incomeMode === "wage" ? s.estIncome : Math.max(0, n("totalIncome"));
+    s.rentMode = rentMode;
+    if (rentMode === "monthly") {
+      s.monthlyRent = Math.max(0, n("monthlyRent"));
+      s.months = Math.max(0, n("months"));
+      s.annualRent = s.monthlyRent * s.months;
+    } else {
+      s.annualRent = Math.max(0, n("annualRentInput"));
+      s.monthlyRent = s.annualRent / 12;
+      s.months = 12;
+    }
+    s.area = Math.max(0, n("area"));
+    s.cv = Math.max(0, n("cv"));
+    s.areaLimit = parseInt($("areaRule").value, 10) || 85;
+    s.houseStatus = $("houseStatus").value;
+    s.movedIn = $("movedIn").value;
+    s.contract = $("contract").value;
+    s.otherUsage = Math.max(0, n("otherUsage"));
+    s.children = parseInt($("children").value, 10) || 0;
+    return s;
+  }
+
+  function compute(s) {
+    var r = {};
+    r.creditRent = Math.min(s.annualRent, CAP);
+    r.overCap = Math.max(0, s.annualRent - CAP);
+    r.rentOk = s.annualRent > 0;
+    r.salaryOk = s.gross > 0 && s.gross <= SALARY_LIMIT;
+    r.incomeOk = r.salaryOk && s.totalIncome <= INCOME_LIMIT;
+    r.ratePct = 0;
+    r.rateWhy = "";
+    if (r.incomeOk) {
+      if (s.gross <= HIGH_SALARY && s.totalIncome <= HIGH_INCOME) {
+        r.ratePct = 17;
+        r.rateWhy = "총급여 5,500만원 이하 · 종합소득금액 4,500만원 이하";
+      } else {
+        r.ratePct = 15;
+        r.rateWhy = s.gross > HIGH_SALARY ? "총급여 5,500만원 초과" : "종합소득금액 4,500만원 초과";
+      }
+    }
+    r.areaOk = s.area > 0 && s.area <= s.areaLimit;
+    r.cvOk = s.cv > 0 && s.cv <= CV_LIMIT;
+    r.houseOk = r.areaOk || r.cvOk;
+    r.personOk = s.houseStatus === "head" || s.houseStatus === "member";
+    r.movedOk = s.movedIn === "yes";
+    r.contractOk = s.contract === "yes";
+    r.eligible = r.incomeOk && r.houseOk && r.personOk && r.movedOk && r.contractOk && r.rentOk;
+    r.credit = r.eligible ? Math.floor(r.creditRent * r.ratePct / 100) : 0;
+    r.monthlySaving = r.credit / 12;
+    r.maxCredit = r.ratePct > 0 ? Math.floor(CAP * r.ratePct / 100) : 0;
+
+    /* 미충족 사유 */
+    var reasons = [];
+    if (!(s.gross > 0)) reasons.push("총급여를 입력하세요");
+    else if (!r.salaryOk) reasons.push("총급여 8,000만원 초과 (" + manwon(s.gross) + ")");
+    if (r.salaryOk && s.totalIncome > INCOME_LIMIT) reasons.push("종합소득금액 7,000만원 초과 (" + manwon(s.totalIncome) + ")");
+    if (!r.houseOk) {
+      if (s.area > 0 && s.cv > 0) reasons.push("전용 " + areaTxt(s.area) + " > " + s.areaLimit + "㎡이고 기준시가 " + cvTxt(s.cv) + " > 4억원");
+      else if (s.area > 0) reasons.push("전용 " + areaTxt(s.area) + " > " + s.areaLimit + "㎡ (기준시가 미입력)");
+      else if (s.cv > 0) reasons.push("기준시가 " + cvTxt(s.cv) + " > 4억원 (전용면적 미입력)");
+      else reasons.push("전용면적·기준시가를 입력하세요");
+    }
+    if (!r.personOk) reasons.push("유주택자 또는 세대 내 주택 보유");
+    if (!r.movedOk) reasons.push("전입신고 미이행 또는 계약서·등본 주소 불일치");
+    if (!r.contractOk) reasons.push("본인·기본공제대상자 명의 계약이 아님");
+    if (!r.rentOk) reasons.push("월세액을 입력하세요");
+    r.reasons = reasons;
+
+    /* 현금영수증 소득공제 대안 */
+    var without = cashReceiptDeduction(s.otherUsage, 0, s.gross, s.children);
+    var withR = cashReceiptDeduction(s.otherUsage, s.annualRent, s.gross, s.children);
+    r.altThreshold = withR.threshold;
+    r.altLimit = withR.limit;
+    r.altTotal = withR.deduction;
+    r.altWithout = without.deduction;
+    r.altInc = Math.max(0, withR.deduction - without.deduction);
+    r.altRaw = withR.raw;
+    r.altS6 = Math.floor(r.altInc * 0.066);
+    r.altS15 = Math.floor(r.altInc * 0.165);
+    r.altS24 = Math.floor(r.altInc * 0.264);
+    return r;
+  }
+
+  function houseDetail(s, r) {
+    if (r.areaOk && r.cvOk) return "전용 " + areaTxt(s.area) + " ≤ " + s.areaLimit + "㎡, 기준시가 " + cvTxt(s.cv) + " ≤ 4억원 — 둘 다 충족";
+    if (r.areaOk) return "전용 " + areaTxt(s.area) + " ≤ " + s.areaLimit + "㎡ 충족 (기준시가 " + cvTxt(s.cv) + "는 4억원 초과)";
+    if (r.cvOk) return "기준시가 " + cvTxt(s.cv) + " ≤ 4억원 충족 (전용 " + areaTxt(s.area) + "는 " + s.areaLimit + "㎡ 초과)";
+    if (s.area > 0 && s.cv > 0) return "전용 " + areaTxt(s.area) + " > " + s.areaLimit + "㎡, 기준시가 " + cvTxt(s.cv) + " > 4억원 — 둘 다 미충족";
+    return "전용면적과 기준시가를 입력하세요 (둘 중 하나만 충족하면 됩니다)";
+  }
+
+  /* ───────── 렌더 ───────── */
+  function render() {
+    var s = collect();
+    var r = compute(s);
+    lastCalc = r;
+    window.__calc = {
+      eligible: r.eligible,
+      credit: r.credit,
+      ratePct: r.ratePct,
+      annualRent: s.annualRent,
+      creditRent: r.creditRent,
+      overCap: r.overCap,
+      totalIncome: s.totalIncome,
+      earnedDed: s.earnedDed,
+      monthlySaving: r.monthlySaving,
+      maxCredit: r.maxCredit,
+      incomeOk: r.incomeOk,
+      salaryOk: r.salaryOk,
+      houseOk: r.houseOk,
+      areaOk: r.areaOk,
+      cvOk: r.cvOk,
+      personOk: r.personOk,
+      movedOk: r.movedOk,
+      contractOk: r.contractOk,
+      altThreshold: r.altThreshold,
+      altLimit: r.altLimit,
+      altTotal: r.altTotal,
+      altInc: r.altInc,
+      altS6: r.altS6,
+      altS15: r.altS15,
+      altS24: r.altS24,
+      reasons: r.reasons.slice()
+    };
+
+    /* 종합소득금액 자동 계산 안내 */
+    $("wageNote").innerHTML = s.gross > 0
+      ? "총급여 " + won(s.gross) + " − 근로소득공제 " + won(s.earnedDed) + " = <b>종합소득금액 " + won(s.estIncome) + "</b> (근로소득만 있는 경우 추정)"
+      : "총급여를 입력하면 근로소득공제를 빼고 종합소득금액을 계산합니다.";
+
+    /* 월세 안내 */
+    $("rentNote").innerHTML = "연간 월세액 <b>" + won(s.annualRent) + "</b>" +
+      (rentMode === "monthly" ? " (월 " + won(s.monthlyRent) + " × " + s.months + "개월)" : " (연간 합계 직접 입력)");
+
+    /* 주택 안내 (입력 패널) */
+    var hn = $("houseNote");
+    hn.innerHTML = r.houseOk
+      ? "✓ 주택 요건 충족 — " + houseDetail(s, r)
+      : "✕ 주택 요건 미충족 — " + houseDetail(s, r);
+    hn.style.color = r.houseOk ? "var(--good)" : "var(--bad)";
+    hn.style.fontWeight = "700";
+
+    /* 헤더 칩 */
+    $("chipRate").textContent = r.ratePct ? r.ratePct + "%" : "—";
+    $("chipCredit").textContent = r.eligible ? won(r.credit) : "0원";
+
+    /* 히어로 */
+    var heroBox = $("heroBox");
+    if (r.eligible) {
+      heroBox.classList.remove("is-zero");
+      $("heroLabel").textContent = "예상 월세 세액공제 환급액 (연간)";
+      $("heroValue").textContent = won(r.credit);
+      $("heroSub").textContent = "공제대상 월세 " + won(r.creditRent) + " × " + r.ratePct + "% · 총급여 " + manwon(s.gross) + " 기준";
+      $("heroRate").textContent = r.ratePct + "%";
+      $("heroRateSub").textContent = r.rateWhy;
+      $("heroMonthly").textContent = won(r.monthlySaving);
+    } else {
+      heroBox.classList.add("is-zero");
+      $("heroLabel").textContent = "월세 세액공제 대상 아님";
+      $("heroValue").textContent = "0원";
+      $("heroSub").textContent = "미충족 " + r.reasons.length + "건 — " + r.reasons.join(" · ");
+      $("heroRate").textContent = "—";
+      $("heroRateSub").textContent = "요건을 충족하면 다시 계산됩니다";
+      $("heroMonthly").textContent = "0원";
+    }
+
+    /* 상세 kv */
+    $("vRent").textContent = won(s.annualRent);
+    $("sRent").textContent = rentMode === "monthly"
+      ? "월 " + won(s.monthlyRent) + " × " + s.months + "개월"
+      : "연간 합계 직접 입력";
+    $("vCreditRent").textContent = won(r.creditRent);
+    $("sCreditRent").textContent = r.overCap > 0
+      ? "한도 초과 " + won(r.overCap) + " 제외"
+      : "한도 여유 " + won(Math.max(0, CAP - r.creditRent));
+    $("vCredit").textContent = won(r.credit);
+    $("sCredit").textContent = r.eligible
+      ? "공제대상 월세 × " + r.ratePct + "%"
+      : "요건 미충족으로 0원";
+    $("vTotalIncome").textContent = won(s.totalIncome);
+    $("sTotalIncome").textContent = incomeMode === "wage"
+      ? "근로소득공제 " + won(s.earnedDed) + " 차감 (근로소득만 추정)"
+      : "직접 입력";
+    $("vOver").textContent = won(r.overCap);
+    $("sOver").textContent = r.overCap > 0
+      ? "연 월세 1,000만원 초과분은 공제 제외"
+      : "연 월세 1,000만원 한도 이내";
+    $("vMax").textContent = r.ratePct ? won(r.maxCredit) : "—";
+    $("sMax").textContent = r.ratePct
+      ? "월세 1,000만원 × " + r.ratePct + "%"
+      : "소득 요건 미충족";
+
+    /* 요건 체크리스트 */
+    var checks = [];
+    if (s.gross > 0) {
+      checks.push({
+        cls: r.salaryOk ? "ok" : "bad",
+        title: "총급여 8,000만원 이하",
+        desc: "총급여 " + won(s.gross) + (r.salaryOk ? " ≤ 8,000만원" : " — 8,000만원 초과")
+      });
+    } else {
+      checks.push({ cls: "bad", title: "총급여 8,000만원 이하", desc: "총급여를 입력하세요" });
+    }
+    checks.push({
+      cls: (s.gross > 0 && s.totalIncome <= INCOME_LIMIT) ? "ok" : "bad",
+      title: "종합소득금액 7,000만원 이하",
+      desc: "종합소득금액 " + won(s.totalIncome) +
+        (incomeMode === "wage" ? " (총급여 − 근로소득공제 " + won(s.earnedDed) + ", 근로소득만 추정)" : " (직접 입력)") +
+        (s.totalIncome > INCOME_LIMIT ? " — 7,000만원 초과" : "")
+    });
+    checks.push({ cls: r.houseOk ? "ok" : "bad", title: "임차 주택 요건 (면적 또는 기준시가)", desc: houseDetail(s, r) });
+    checks.push({
+      cls: r.personOk ? "ok" : "bad",
+      title: "무주택 세대주 · 세대원 요건",
+      desc: s.houseStatus === "head" ? "무주택 세대주 (또는 세대주의 배우자)"
+        : s.houseStatus === "member" ? "무주택 세대원 — 세대주가 주택 관련 공제를 받지 않아야 함"
+        : "유주택자 또는 세대에 주택 보유자 있음 — 대상 아님"
+    });
+    checks.push({
+      cls: r.movedOk ? "ok" : "bad",
+      title: "전입신고 (계약서 주소 = 등본 주소)",
+      desc: r.movedOk ? "임대차계약서 주소지 = 주민등록등본 주소지, 실제 거주" : "전입신고 미이행 또는 주소 불일치 — 대상 아님"
+    });
+    checks.push({
+      cls: r.contractOk ? "ok" : "bad",
+      title: "임대차계약 명의",
+      desc: r.contractOk ? "본인 또는 기본공제대상자 명의" : "본인·기본공제대상자 명의가 아님 — 대상 아님"
+    });
+    checks.push({
+      cls: "info",
+      title: "적용 공제율",
+      desc: r.ratePct ? r.ratePct + "% — " + r.rateWhy : "— (소득 요건 미충족)"
+    });
+
+    var checksEl = $("checks");
+    checksEl.innerHTML = "";
+    checks.forEach(function (c) {
+      var li = document.createElement("li");
+      li.className = c.cls;
+      li.innerHTML = "<span class='mark'>" + (c.cls === "ok" ? "✓" : (c.cls === "bad" ? "✕" : "i")) + "</span>" +
+        "<div><div class='c-t'>" + c.title + "</div><div class='c-d'>" + c.desc + "</div></div>";
+      checksEl.appendChild(li);
+    });
+
+    /* 경고/안내 박스 */
+    var warnEl = $("warnBox");
+    var warnParts = [];
+    if (!r.eligible) {
+      warnParts.push("세액공제 대상이 아닙니다 — " + r.reasons.join(" / ") + ". 아래 '월세 현금영수증 소득공제' 대안을 확인하세요.");
+    }
+    if (r.eligible && r.overCap > 0) {
+      warnParts.push("연 월세액 중 " + won(r.overCap) + "은 연 1,000만원 한도를 초과해 공제 대상에서 제외됩니다.");
+    }
+    if (r.eligible) {
+      warnParts.push("월세 세액공제를 신청하면 표준세액공제 연 13만원은 받을 수 없습니다. 다른 특별세액공제를 신청하지 않아 표준세액공제를 받고 있었다면 유리한 쪽을 선택하세요.");
+    }
+    if (warnParts.length) {
+      warnEl.hidden = false;
+      warnEl.textContent = warnParts.join(" ");
+    } else {
+      warnEl.hidden = true;
+      warnEl.textContent = "";
+    }
+
+    /* 시나리오 표 */
+    var base = [3000000, 6000000, 9000000, 10000000, 12000000];
+    var myRent = Math.round(s.annualRent);
+    if (myRent > 0 && base.indexOf(myRent) === -1) base.push(myRent);
+    base.sort(function (a, b) { return a - b; });
+    var body = $("scenBody");
+    body.innerHTML = "";
+    base.forEach(function (x) {
+      var cr = Math.min(x, CAP);
+      var crd = r.ratePct > 0 ? Math.floor(cr * r.ratePct / 100) : 0;
+      var tr = document.createElement("tr");
+      if (x === myRent) tr.className = "is-target";
+      tr.innerHTML =
+        "<td>" + won(x) + "</td>" +
+        "<td data-label='공제대상 월세액'>" + won(cr) + "</td>" +
+        "<td class='num' data-label='예상 세액공제액'>" + won(crd) + "</td>" +
+        "<td data-label='월 환산 절세액'>" + won(Math.floor(crd / 12)) + "</td>";
+      body.appendChild(tr);
+    });
+    $("scenCaption").textContent = r.ratePct
+      ? "적용 공제율 " + r.ratePct + "% (" + r.rateWhy + ") 기준 · 공제대상 월세는 연 1,000만원 한도"
+      : "소득 요건 미충족 — 월세 세액공제 0원 (현금영수증 소득공제 대안 참고)";
+    $("scenFoot").textContent = r.ratePct
+      ? "요건(주택·무주택 세대주·전입신고 등)을 충족하는 경우의 세액공제액입니다. 세액공제는 종합소득산출세액을 넘을 수 없습니다."
+      : "총급여 8,000만원 초과 또는 종합소득금액 7,000만원 초과로 세액공제 대상이 아닙니다.";
+
+    /* 대안: 현금영수증 소득공제 */
+    $("altThreshold").textContent = won(r.altThreshold);
+    $("altTotal").textContent = won(r.altTotal);
+    $("altTotalSub").textContent = "기본한도 " + won(r.altLimit) + " 적용 · 월세 외 사용액 " + won(s.otherUsage) + " 가정";
+    $("altInc").textContent = won(r.altInc);
+    $("altLimit").textContent = won(r.altLimit);
+    $("altLimitSub").textContent = (s.gross > 70000000 ? "총급여 7,000만원 초과" : "총급여 7,000만원 이하") +
+      " · 자녀 " + (s.children === 0 ? "없음" : (s.children === 1 ? "1명" : "2명 이상"));
+    $("tax6").textContent = won(r.altS6);
+    $("tax15").textContent = won(r.altS15);
+    $("tax24").textContent = won(r.altS24);
+
+    var verdict;
+    if (r.eligible) {
+      if (r.altInc <= 0) {
+        verdict = "세액공제 " + won(r.credit) + ". 현재 입력한 카드 사용액 기준으로는 월세 현금영수증 소득공제로 늘어나는 공제가 없습니다(총급여 25% 문턱 미달 또는 한도 소진). 같은 월세에 중복 적용은 안 되므로 세액공제를 선택하세요.";
+      } else {
+        verdict = "세액공제 " + won(r.credit) + " vs 월세 현금영수증 소득공제 절세 추정 " + won(r.altS15) + "(세율 15% 가정) · " + won(r.altS24) + "(24% 가정). 같은 월세에 중복 적용은 안 되며, 요건을 충족하면 일반적으로 세액공제가 유리합니다.";
+      }
+    } else {
+      verdict = "세액공제 대상이 아니므로, 월세 현금영수증을 홈택스에 신청해 소득공제로 돌리는 것이 대안입니다. 위 추정에서 월세로 늘어나는 소득공제는 " + won(r.altInc) + ", 절세 추정은 " + won(r.altS6) + "(6%) ~ " + won(r.altS24) + "(24%)입니다. 실제 카드·현금영수증 사용액을 입력하면 더 정확해집니다.";
+    }
+    $("altVerdict").textContent = verdict;
+
+    /* 계산 기준 */
+    $("calcBasis").textContent = "계산 기준: 조세특례제한법 제95조의2(시행 2026. 9. 18.), 같은 법 시행령 제95조 · 2026년 귀속(2026년 지급 월세) 연말정산 기준. 반올림 오차 ±1원.";
+
+    /* 복사용 요약 */
+    lastSummary = [
+      "월세 세액공제 계산 결과 (2026년 귀속)",
+      "· 총급여 " + won(s.gross) + " / 종합소득금액 " + won(s.totalIncome) + (incomeMode === "wage" ? " (근로소득만 추정)" : ""),
+      "· 연간 월세액 " + won(s.annualRent) + " → 공제대상 월세 " + won(r.creditRent) + (r.overCap > 0 ? " (한도 초과 " + won(r.overCap) + " 제외)" : ""),
+      r.eligible
+        ? "· 공제율 " + r.ratePct + "% → 예상 세액공제 " + won(r.credit) + " (월 환산 " + won(r.monthlySaving) + ")"
+        : "· 세액공제 대상 아님 — " + r.reasons.join(" / "),
+      "· 월세 현금영수증 소득공제 대안: 늘어나는 소득공제 " + won(r.altInc) + " (세율 15% 가정 절세 " + won(r.altS15) + ")"
+    ].join("\n");
+
+    return r;
+  }
+
+  /* ───────── 입력 이벤트 ───────── */
+  var ids = ["gross", "totalIncome", "monthlyRent", "months", "annualRentInput", "area", "cv", "areaRule", "houseStatus", "movedIn", "contract", "otherUsage", "children"];
+  ids.forEach(function (id) {
+    $(id).addEventListener("input", onInput);
+    $(id).addEventListener("change", onInput);
+  });
+
+  function onInput(e) {
+    var id = e && e.target ? e.target.id : "";
+    if (id === "gross" && incomeMode === "direct") {
+      /* 직접 입력 모드에서 총급여를 바꾸면, 종합소득금액을 입력한 적이 없을 때만 제안값을 넣는다 */
+    }
+    syncPills();
+    render();
+  }
+
+  function setActive(selector, activeBtn) {
+    document.querySelectorAll(selector).forEach(function (b) { b.setAttribute("aria-pressed", "false"); });
+    if (activeBtn) activeBtn.setAttribute("aria-pressed", "true");
+  }
+  document.querySelectorAll("[data-gross]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      $("gross").value = b.getAttribute("data-gross");
+      if (incomeMode === "direct") {
+        $("totalIncome").value = String(Math.max(0, n("gross") - earnedIncomeDeduction(n("gross"))));
+      }
+      setActive("[data-gross]", b);
+      render();
+    });
+  });
+  document.querySelectorAll("[data-rent]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      $("monthlyRent").value = b.getAttribute("data-rent");
+      setActive("[data-rent]", b);
+      render();
+    });
+  });
+  document.querySelectorAll("[data-months]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      $("months").value = b.getAttribute("data-months");
+      setActive("[data-months]", b);
+      render();
+    });
+  });
+
+  function syncPills() {
+    function mark(sel, attr, val) {
+      document.querySelectorAll(sel).forEach(function (b) {
+        if (String(b.getAttribute(attr)) === String(val)) b.setAttribute("aria-pressed", "true");
+        else b.setAttribute("aria-pressed", "false");
+      });
+    }
+    mark("[data-gross]", "data-gross", n("gross"));
+    mark("[data-rent]", "data-rent", n("monthlyRent"));
+    mark("[data-months]", "data-months", n("months"));
+  }
+
+  /* 소득 모드 전환 */
+  $("incomeWage").addEventListener("click", function () { setIncomeMode("wage"); });
+  $("incomeDirect").addEventListener("click", function () { setIncomeMode("direct"); });
+  function setIncomeMode(m) {
+    incomeMode = m;
+    var wage = m === "wage";
+    $("incomeWage").setAttribute("aria-pressed", wage ? "true" : "false");
+    $("incomeDirect").setAttribute("aria-pressed", wage ? "false" : "true");
+    $("groupWage").hidden = !wage;
+    $("groupDirect").hidden = wage;
+    if (!wage) {
+      var g = n("gross");
+      $("totalIncome").value = String(Math.max(0, g - earnedIncomeDeduction(g)));
+    }
+    render();
+  }
+
+  /* 월세 모드 전환 */
+  $("rentMonthly").addEventListener("click", function () { setRentMode("monthly"); });
+  $("rentAnnual").addEventListener("click", function () { setRentMode("annual"); });
+  function setRentMode(m) {
+    var prevAnnual;
+    if (rentMode === "monthly") prevAnnual = n("monthlyRent") * n("months");
+    else prevAnnual = n("annualRentInput");
+    rentMode = m;
+    var monthly = m === "monthly";
+    $("rentMonthly").setAttribute("aria-pressed", monthly ? "true" : "false");
+    $("rentAnnual").setAttribute("aria-pressed", monthly ? "false" : "true");
+    $("groupRentMonthly").hidden = !monthly;
+    $("groupRentAnnual").hidden = monthly;
+    if (!monthly) $("annualRentInput").value = String(Math.round(prevAnnual));
+    render();
+  }
+
+  /* 초기화 */
+  $("resetBtn").addEventListener("click", function () {
+    $("gross").value = 50000000;
+    $("monthlyRent").value = 600000;
+    $("months").value = 12;
+    $("annualRentInput").value = 7200000;
+    $("totalIncome").value = 37750000;
+    $("area").value = 60;
+    $("cv").value = 30000;
+    $("areaRule").value = "85";
+    $("houseStatus").value = "head";
+    $("movedIn").value = "yes";
+    $("contract").value = "yes";
+    $("otherUsage").value = 10000000;
+    $("children").value = "0";
+    rentMode = "monthly";
+    $("rentMonthly").setAttribute("aria-pressed", "true");
+    $("rentAnnual").setAttribute("aria-pressed", "false");
+    $("groupRentMonthly").hidden = false;
+    $("groupRentAnnual").hidden = true;
+    setIncomeMode("wage");
+    syncPills();
+    render();
+    toast("초기값으로 되돌렸습니다");
+  });
+
+  /* 복사 */
+  function toast(msg) {
+    var t = $("toast");
+    t.textContent = msg;
+    t.classList.add("show");
+    clearTimeout(t._tm);
+    t._tm = setTimeout(function () { t.classList.remove("show"); }, 1800);
+  }
+  $("copyBtn").addEventListener("click", function () {
+    if (!lastSummary) { render(); }
+    var text = lastSummary + "\n(월세·주거비 세액공제 계산기 · https://aimmingg-dot.github.io/rent-tax-credit/)";
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { toast("결과를 복사했습니다"); },
+        function () { fallbackCopy(text); });
+    } else { fallbackCopy(text); }
+  });
+  function fallbackCopy(text) {
+    var ta = document.createElement("textarea");
+    ta.value = text; ta.setAttribute("readonly", "");
+    ta.style.position = "fixed"; ta.style.top = "-1000px";
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand("copy"); toast("결과를 복사했습니다"); }
+    catch (e) { toast("복사가 지원되지 않습니다"); }
+    document.body.removeChild(ta);
+  }
+
+  /* 애드센스 자리: 실제 광고가 들어오면 점선 테두리 제거 */
+  document.querySelectorAll(".ad-slot").forEach(function (slot) {
+    var inner = slot.querySelector(".ad-inner");
+    if (!inner) return;
+    if (inner.querySelector("ins.adsbygoogle")) slot.setAttribute("data-filled", "true");
+  });
+
+  /* 시작 */
+  syncPills();
+  render();
+})();
+</script>
+</body>
+</html>
