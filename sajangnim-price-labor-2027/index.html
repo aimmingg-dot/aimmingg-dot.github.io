@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2027 사장님 가격·인건비 계산기</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#17202a;--muted:#667085;--line:#dfe3e8;--brand:#155eef;--brand2:#0b4ac2;--ok:#067647;--warn:#b54708;--soft:#eff4ff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI","Noto Sans KR",sans-serif;line-height:1.5}
+.wrap{max-width:920px;margin:0 auto;padding:20px 14px 48px}header{padding:22px 4px 14px}h1{font-size:clamp(26px,6vw,40px);line-height:1.15;margin:0 0 8px;letter-spacing:-.03em}.sub{color:var(--muted);margin:0}.badge{display:inline-block;background:var(--soft);color:var(--brand2);font-weight:700;border-radius:999px;padding:4px 10px;font-size:13px;margin-bottom:10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin:14px 0;box-shadow:0 2px 10px rgba(16,24,40,.04)}h2{font-size:20px;margin:0 0 6px}h3{font-size:16px;margin:18px 0 8px}.hint{color:var(--muted);font-size:14px;margin:0 0 14px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.row{display:grid;grid-template-columns:1.4fr .7fr .9fr auto;gap:8px;align-items:end;margin:10px 0}.menu-row{grid-template-columns:1.4fr .9fr .9fr auto}
+label{display:block;font-size:13px;font-weight:700;margin-bottom:5px}input,textarea,select{width:100%;border:1px solid #cbd2dc;border-radius:11px;padding:11px 12px;font:inherit;background:#fff}input:focus,textarea:focus{outline:3px solid #d1e0ff;border-color:var(--brand)}
+button{border:0;border-radius:11px;padding:11px 14px;font:inherit;font-weight:800;cursor:pointer}.primary{background:var(--brand);color:#fff;width:100%;padding:15px;font-size:17px}.secondary{background:var(--soft);color:var(--brand2)}.ghost{background:#fff;border:1px solid var(--line);color:var(--ink)}.danger{background:#fff1f3;color:#be123c;padding:11px 12px}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.actions button{flex:1;min-width:140px}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.kpi{background:var(--soft);border-radius:14px;padding:14px}.kpi span{display:block;color:var(--muted);font-size:13px;font-weight:700}.kpi strong{display:block;font-size:clamp(20px,5vw,28px);letter-spacing:-.03em;margin-top:3px}.kpi small{color:var(--muted)}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:right;vertical-align:top}th:first-child,td:first-child{text-align:left}th{color:var(--muted);font-size:13px}.scroll{overflow-x:auto}
+.notice{white-space:pre-wrap;background:#fffdf5;border:1px solid #fedf89;border-radius:14px;padding:14px}.error{display:none;background:#fff1f3;color:#9f1239;border:1px solid #fecdd3;border-radius:12px;padding:12px;margin-top:12px;font-weight:700}.error.show{display:block}
+.disclaimer{color:var(--muted);font-size:13px}.hidden{display:none!important}.assump{background:#f9fafb;border:1px dashed #cbd2dc;border-radius:14px;padding:13px;font-size:14px}
+@media(max-width:680px){.grid,.kpis{grid-template-columns:1fr}.row,.menu-row{grid-template-columns:1fr 1fr}.row .danger{grid-column:1/-1}.card{padding:15px}}
+@media print{body{background:#fff}.no-print{display:none!important}.wrap{max-width:none;padding:0}.card{box-shadow:none;break-inside:avoid}header{padding-top:0}}
+</style>
+</head>
+<body>
+<main class="wrap">
+<header>
+  <span class="badge">엑셀 없이 · 모바일 1분 입력</span>
+  <h1>2027 사장님<br>가격·인건비 계산기</h1>
+  <p class="sub">직원 유형별 주휴수당까지 넣어 월 인건비 증가액을 보고, 메뉴 가격을 100원 단위로 얼마 올리면 되는지 계산합니다.</p>
+</header>
+
+<section class="card no-print" aria-labelledby="input-title">
+  <h2 id="input-title">1. 우리 가게 입력</h2>
+  <p class="hint">예시값이 들어 있습니다. 우리 가게 숫자로 바꾸고 아래 계산 버튼을 누르세요.</p>
+
+  <h3>직원 유형</h3>
+  <div id="employees"></div>
+  <button type="button" class="secondary" id="addEmployee">+ 직원 유형 추가</button>
+
+  <h3>메뉴와 월 판매량</h3>
+  <p class="hint">월 판매량을 넣으면 메뉴 매출 기준으로 가격 인상 필요율을 계산합니다. 판매량을 모르면 비워 두고 아래 월매출을 입력하세요.</p>
+  <div id="menus"></div>
+  <button type="button" class="secondary" id="addMenu">+ 메뉴 추가</button>
+
+  <h3>매출·가정</h3>
+  <div class="grid">
+    <div><label for="monthlyRevenue">월매출 (원, 선택)</label><input id="monthlyRevenue" type="number" min="0" step="10000" inputmode="numeric" placeholder="예: 18000000"></div>
+    <div><label for="burdenRate">사업주 부담률 가정 (%)</label><input id="burdenRate" type="number" min="0" max="50" step="0.1" inputmode="decimal" value="10"></div>
+    <div><label for="shopName">가게 이름 (공지문용)</label><input id="shopName" type="text" maxlength="40" value="우리식당"></div>
+    <div><label for="effectiveDate">가격 변경 예정일</label><input id="effectiveDate" type="date" value="2027-01-01"></div>
+  </div>
+  <p class="assump"><strong>계산 가정:</strong> 2026년 시급 10,320원 → 2027년 시급 10,700원. 주 15시간 이상 근무하면 주휴시간 = 주 근무시간 ÷ 40 × 8시간(최대 8시간)으로 계산합니다. 월 환산은 4.345주입니다. 사업주 부담률 기본값 10%는 계산을 돕기 위한 <strong>예시 가정</strong>일 뿐 확정 요율이 아닙니다. 실제 보험·부담 항목은 사업장·근로자 조건에 따라 다르므로 직접 조정하세요.</p>
+
+  <div id="error" class="error" role="alert"></div>
+  <div class="actions">
+    <button type="button" class="primary" id="calculate">인건비·가격 계산하기</button>
+  </div>
+  <div class="actions">
+    <button type="button" class="ghost" id="loadExample">예시값 다시 넣기</button>
+    <button type="button" class="ghost" id="clearInputs">입력 비우기</button>
+  </div>
+</section>
+
+<section class="card hidden" id="resultCard" aria-labelledby="result-title">
+  <h2 id="result-title">2. 계산 결과</h2>
+  <p class="hint" id="resultBasis"></p>
+  <div class="kpis">
+    <div class="kpi"><span>월 인건비 증가액</span><strong id="kpiIncrease">-</strong><small>사업주 부담 가정 포함</small></div>
+    <div class="kpi"><span>가격 인상 필요율</span><strong id="kpiRate">-</strong><small id="kpiRateBasis">매출 기준</small></div>
+    <div class="kpi"><span>연간 증가액</span><strong id="kpiYear">-</strong><small>월 증가액 × 12</small></div>
+  </div>
+
+  <h3>직원 유형별 월 인건비</h3>
+  <div class="scroll"><table>
+    <thead><tr><th>유형</th><th>인원</th><th>주 근무/주휴</th><th>2026 월</th><th>2027 월</th><th>증가액</th></tr></thead>
+    <tbody id="employeeResults"></tbody>
+  </table></div>
+
+  <h3>메뉴별 권장 가격표</h3>
+  <p class="hint">인상 필요율을 적용한 뒤 고객이 보기 쉬운 100원 단위로 올림한 가격입니다. 공깃밥처럼 가격이 낮은 메뉴는 100원 올림만으로 인상폭이 커 보일 수 있으니, 실제 가격은 원가·경쟁점·고객 반응을 함께 보고 정하세요.</p>
+  <p class="assump" id="recoverySummary"></p>
+  <div class="scroll"><table>
+    <thead><tr><th>메뉴</th><th>현재가</th><th>권장가</th><th>인상액·인상률</th><th>월 판매량</th><th>예상 월 추가 매출</th><th>선택 안내</th></tr></thead>
+    <tbody id="menuResults"></tbody>
+  </table></div>
+
+  <h3>가격 인상 공지문</h3>
+  <div class="notice" id="noticeText"></div>
+
+  <div class="actions no-print">
+    <button type="button" class="secondary" id="copyResult">결과 전체 복사</button>
+    <button type="button" class="secondary" id="copyNotice">공지문만 복사</button>
+    <button type="button" class="ghost" id="printResult">인쇄 / PDF 저장</button>
+  </div>
+  <p class="hint" id="copyStatus" aria-live="polite"></p>
+</section>
+
+<section class="card no-print" id="paidPackage">
+  <h2>가격을 정한 뒤 손님에게 어떻게 알릴까요?</h2>
+  <p class="hint">유료 패키지에는 인상 폭 3안 비교, 판매량 감소 5·10·20% 시나리오, 가격 인상 안내문 5종, 리뷰 답글 20종, 직원 안내 문구와 인쇄용 가격표 문구가 들어 있습니다. 무료 계산 결과는 그대로 복사해 사용할 수 있습니다.</p>
+  <a id="gumroadLink" href="https://aiming3.gumroad.com/l/menu-price-labor-2027" target="_blank" rel="noopener noreferrer" style="display:inline-block;background:var(--brand);color:#fff;text-decoration:none;font-weight:800;border-radius:11px;padding:13px 18px">유료 패키지 보기 (9,900원)</a>
+</section>
+
+<section class="card">
+  <h2>꼭 확인하세요</h2>
+  <p class="disclaimer">이 도구는 AI를 활용해 만든 참고용 계산기입니다. 최저임금·주휴수당·4대보험·세금·근로계약의 최종 판단 자료가 아닙니다. 실제 급여는 근로계약, 실제 근무시간, 결근·지각, 수당, 사업장 조건에 따라 달라질 수 있습니다. 가격 결정과 공지 전에는 최신 공식 자료와 노무·세무 전문가 확인을 권장합니다. 입력값은 이 브라우저 안에서만 계산되며 서버로 전송되지 않습니다.</p>
+</section>
+</main>
+
+<script>
+"use strict";
+const WAGE_2026 = 10320;
+const WAGE_2027 = 10700;
+const WEEKS_PER_MONTH = 4.345;
+
+function weeklyHolidayHours(weeklyHours) {
+  if (weeklyHours < 15) return 0;
+  return Math.min(8, weeklyHours / 40 * 8);
+}
+function monthlyLaborCost(employee, hourlyWage, burdenRate) {
+  const paidWeeklyHours = employee.weeklyHours + weeklyHolidayHours(employee.weeklyHours);
+  return hourlyWage * paidWeeklyHours * WEEKS_PER_MONTH * employee.count * (1 + burdenRate);
+}
+function calculateAll(input) {
+  const employees = input.employees.map((e) => {
+    const cost2026 = monthlyLaborCost(e, WAGE_2026, input.burdenRate);
+    const cost2027 = monthlyLaborCost(e, WAGE_2027, input.burdenRate);
+    return {...e, holidayHours: weeklyHolidayHours(e.weeklyHours), cost2026, cost2027, increase: cost2027 - cost2026};
+  });
+  const total2026 = employees.reduce((s, e) => s + e.cost2026, 0);
+  const total2027 = employees.reduce((s, e) => s + e.cost2027, 0);
+  const increase = total2027 - total2026;
+  const menuRevenue = input.menus.reduce((s, m) => s + (m.quantity > 0 ? m.price * m.quantity : 0), 0);
+  const revenueBasis = menuRevenue > 0 ? menuRevenue : input.monthlyRevenue;
+  const revenueBasisLabel = menuRevenue > 0 ? "메뉴 월 판매량 기준 매출" : "입력한 월매출";
+  const neededRate = revenueBasis > 0 ? increase / revenueBasis : null;
+  const menus = input.menus.map((m) => {
+    const raw = neededRate === null ? m.price : m.price * (1 + neededRate);
+    const suggested = neededRate === null || neededRate <= 0 ? m.price : Math.ceil(raw / 100) * 100;
+    const diff = suggested - m.price;
+    const expectedAdditional = m.quantity > 0 ? diff * m.quantity : null;
+    const keepOption = m.price <= 2000 && diff > 0;
+    return {...m, suggested, diff, expectedAdditional, keepOption,
+            increaseRate: m.price > 0 ? diff / m.price : 0};
+  });
+  const hasQuantities = menus.some((m) => m.quantity > 0);
+  const expectedAdditionalTotal = hasQuantities
+    ? menus.reduce((s, m) => s + (m.expectedAdditional || 0), 0) : null;
+  const recoveryRate = expectedAdditionalTotal !== null && increase > 0
+    ? expectedAdditionalTotal / increase : null;
+  return {employees, total2026, total2027, increase, annualIncrease: increase * 12,
+          menuRevenue, revenueBasis, revenueBasisLabel, neededRate, menus,
+          expectedAdditionalTotal, recoveryRate};
+}
+function won(n) { return Math.round(n).toLocaleString("ko-KR") + "원"; }
+function pct(n) { return (n * 100).toFixed(2) + "%"; }
+
+if (typeof module !== "undefined" && module.exports) {
+  module.exports = {WAGE_2026, WAGE_2027, WEEKS_PER_MONTH, weeklyHolidayHours, monthlyLaborCost, calculateAll};
+}
+
+if (typeof document !== "undefined") {
+  const $ = (id) => document.getElementById(id);
+  let lastResult = null;
+  let lastInput = null;
+
+  function employeeRow(data = {}) {
+    const div = document.createElement("div");
+    div.className = "row employee-row";
+    div.innerHTML = `
+      <div><label>직원 유형</label><input class="emp-name" type="text" maxlength="30" placeholder="예: 주방 정규직"></div>
+      <div><label>인원 (명)</label><input class="emp-count" type="number" min="1" step="1" inputmode="numeric"></div>
+      <div><label>1인 주 근무시간</label><input class="emp-hours" type="number" min="0" max="80" step="0.5" inputmode="decimal"></div>
+      <button type="button" class="danger remove" aria-label="직원 유형 삭제">삭제</button>`;
+    div.querySelector(".emp-name").value = data.name || "";
+    div.querySelector(".emp-count").value = data.count ?? "";
+    div.querySelector(".emp-hours").value = data.weeklyHours ?? "";
+    div.querySelector(".remove").addEventListener("click", () => div.remove());
+    return div;
+  }
+  function menuRow(data = {}) {
+    const div = document.createElement("div");
+    div.className = "row menu-row";
+    div.innerHTML = `
+      <div><label>메뉴명</label><input class="menu-name" type="text" maxlength="30" placeholder="예: 김치찌개"></div>
+      <div><label>현재 가격 (원)</label><input class="menu-price" type="number" min="100" step="100" inputmode="numeric"></div>
+      <div><label>월 판매량 (선택)</label><input class="menu-qty" type="number" min="0" step="1" inputmode="numeric"></div>
+      <button type="button" class="danger remove" aria-label="메뉴 삭제">삭제</button>`;
+    div.querySelector(".menu-name").value = data.name || "";
+    div.querySelector(".menu-price").value = data.price ?? "";
+    div.querySelector(".menu-qty").value = data.quantity ?? "";
+    div.querySelector(".remove").addEventListener("click", () => div.remove());
+    return div;
+  }
+  function loadExample() {
+    $("employees").replaceChildren(
+      employeeRow({name:"주방 정규직", count:2, weeklyHours:40}),
+      employeeRow({name:"홀 파트타임", count:3, weeklyHours:20}),
+      employeeRow({name:"주말 아르바이트", count:2, weeklyHours:12})
+    );
+    $("menus").replaceChildren(
+      menuRow({name:"김치찌개", price:9000, quantity:700}),
+      menuRow({name:"제육볶음", price:11000, quantity:500}),
+      menuRow({name:"공깃밥", price:1000, quantity:900})
+    );
+    $("monthlyRevenue").value = "";
+    $("burdenRate").value = "10";
+    $("shopName").value = "우리식당";
+    $("effectiveDate").value = "2027-01-01";
+    showError("");
+  }
+  function clearInputs() {
+    $("employees").replaceChildren(employeeRow());
+    $("menus").replaceChildren(menuRow());
+    $("monthlyRevenue").value = "";
+    $("shopName").value = "";
+    $("resultCard").classList.add("hidden");
+    showError("");
+  }
+  function showError(message) {
+    $("error").textContent = message;
+    $("error").classList.toggle("show", Boolean(message));
+  }
+  function readInput() {
+    const employees = [...document.querySelectorAll(".employee-row")].map((row, i) => ({
+      name: row.querySelector(".emp-name").value.trim() || `직원 유형 ${i + 1}`,
+      count: Number(row.querySelector(".emp-count").value),
+      weeklyHours: Number(row.querySelector(".emp-hours").value)
+    }));
+    const menus = [...document.querySelectorAll(".menu-row")].map((row, i) => ({
+      name: row.querySelector(".menu-name").value.trim() || `메뉴 ${i + 1}`,
+      price: Number(row.querySelector(".menu-price").value),
+      quantity: row.querySelector(".menu-qty").value === "" ? 0 : Number(row.querySelector(".menu-qty").value)
+    }));
+    const input = {
+      employees, menus,
+      monthlyRevenue: $("monthlyRevenue").value === "" ? 0 : Number($("monthlyRevenue").value),
+      burdenRate: Number($("burdenRate").value) / 100,
+      shopName: $("shopName").value.trim() || "저희 가게",
+      effectiveDate: $("effectiveDate").value
+    };
+    const errors = [];
+    if (!employees.length) errors.push("직원 유형을 1개 이상 입력하세요.");
+    employees.forEach((e) => {
+      if (!Number.isInteger(e.count) || e.count < 1 || e.count > 1000) errors.push(`${e.name}: 인원은 1명 이상의 정수로 입력하세요.`);
+      if (!Number.isFinite(e.weeklyHours) || e.weeklyHours <= 0 || e.weeklyHours > 80) errors.push(`${e.name}: 주 근무시간은 0보다 크고 80 이하로 입력하세요.`);
+    });
+    if (!menus.length) errors.push("메뉴를 1개 이상 입력하세요.");
+    menus.forEach((m) => {
+      if (!Number.isFinite(m.price) || m.price < 100) errors.push(`${m.name}: 현재 가격은 100원 이상으로 입력하세요.`);
+      if (!Number.isInteger(m.quantity) || m.quantity < 0) errors.push(`${m.name}: 월 판매량은 0 이상의 정수로 입력하세요.`);
+    });
+    if (!Number.isFinite(input.monthlyRevenue) || input.monthlyRevenue < 0) errors.push("월매출은 0 이상의 숫자로 입력하세요.");
+    if (!Number.isFinite(input.burdenRate) || input.burdenRate < 0 || input.burdenRate > 0.5) errors.push("사업주 부담률 가정은 0~50% 사이로 입력하세요.");
+    if (input.effectiveDate && !/^\d{4}-\d{2}-\d{2}$/.test(input.effectiveDate)) errors.push("가격 변경 예정일 형식을 확인하세요.");
+    if (errors.length) throw new Error(errors.join(" "));
+    return input;
+  }
+  function formatDate(value) {
+    if (!value) return "2027년 1월 1일";
+    const [y, m, d] = value.split("-").map(Number);
+    return `${y}년 ${m}월 ${d}일`;
+  }
+  function makeNotice(input, result) {
+    const changed = result.menus.filter((m) => m.diff > 0);
+    const lines = changed.length
+      ? changed.map((m) => `- ${m.name}: ${won(m.price)} → ${won(m.suggested)}`).join("\n")
+      : "- 가격 변경 메뉴는 계산 결과에서 확인해 주세요.";
+    return `안녕하세요, ${input.shopName}입니다.\n\n항상 찾아주셔서 감사합니다. 인건비와 운영비 부담이 커져 부득이하게 ${formatDate(input.effectiveDate)}부터 일부 메뉴 가격을 조정하게 되었습니다.\n\n${lines}\n\n가격을 올리는 만큼 맛과 서비스로 보답하겠습니다. 너른 이해 부탁드립니다. 감사합니다.`;
+  }
+  function render(input, result) {
+    $("resultCard").classList.remove("hidden");
+    $("resultBasis").textContent = `시급 ${won(WAGE_2026)} → ${won(WAGE_2027)}, 월 4.345주, 사업주 부담률 ${(input.burdenRate * 100).toFixed(1)}% 가정 기준입니다.`;
+    $("kpiIncrease").textContent = won(result.increase);
+    $("kpiYear").textContent = won(result.annualIncrease);
+    $("kpiRate").textContent = result.neededRate === null ? "매출 입력 필요" : pct(result.neededRate);
+    $("kpiRateBasis").textContent = result.neededRate === null
+      ? "메뉴 판매량 또는 월매출을 입력하세요"
+      : `${result.revenueBasisLabel} ${won(result.revenueBasis)} 기준`;
+    $("employeeResults").innerHTML = result.employees.map((e) => `<tr>
+      <td>${escapeHtml(e.name)}</td><td>${e.count}명</td>
+      <td>${e.weeklyHours}시간 / ${e.holidayHours.toFixed(1)}시간</td>
+      <td>${won(e.cost2026)}</td><td>${won(e.cost2027)}</td><td><strong>${won(e.increase)}</strong></td></tr>`).join("")
+      + `<tr><td><strong>합계</strong></td><td></td><td></td><td><strong>${won(result.total2026)}</strong></td><td><strong>${won(result.total2027)}</strong></td><td><strong>${won(result.increase)}</strong></td></tr>`;
+    $("recoverySummary").textContent = result.expectedAdditionalTotal === null
+      ? "월 판매량을 입력하면 권장가 적용 시 예상 월 추가 매출과 인건비 증가액 회수율을 함께 보여드립니다. 판매량이 없으면 회수율을 단정하지 않습니다."
+      : `권장가를 모두 적용하고 판매량이 그대로라면 예상 월 추가 매출은 ${won(result.expectedAdditionalTotal)}으로, 월 인건비 증가액 ${won(result.increase)}의 ${result.recoveryRate === null ? "-" : pct(result.recoveryRate)}를 회수합니다. 100원 단위 올림 때문에 100%를 넘을 수 있습니다. 낮은 가격 메뉴를 유지하면 회수율이 낮아지므로 아래 선택 안내를 함께 보세요.`;
+    $("menuResults").innerHTML = result.menus.map((m) => `<tr>
+      <td>${escapeHtml(m.name)}</td><td>${won(m.price)}</td><td><strong>${won(m.suggested)}</strong></td>
+      <td>${m.diff > 0 ? "+" + won(m.diff) + " (" + pct(m.increaseRate) + ")" : "변경 없음"}</td>
+      <td>${m.quantity ? m.quantity.toLocaleString("ko-KR") + "개" : "-"}</td>
+      <td>${m.expectedAdditional === null ? "판매량 입력 필요" : won(m.expectedAdditional)}</td>
+      <td>${m.keepOption ? "낮은 가격 메뉴입니다. 고객 반응이 걱정되면 현재가 유지도 선택지입니다." : "권장가 적용 가능"}</td></tr>`).join("");
+    $("noticeText").textContent = makeNotice(input, result);
+    $("copyStatus").textContent = "";
+    $("resultCard").scrollIntoView({behavior:"smooth", block:"start"});
+  }
+  function escapeHtml(s) {
+    return s.replace(/[&<>"']/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  }
+  function resultText() {
+    if (!lastResult || !lastInput) return "";
+    const r = lastResult;
+    return [
+      `[2027 사장님 가격·인건비 계산 결과]`,
+      `월 인건비: ${won(r.total2026)} → ${won(r.total2027)} (증가 ${won(r.increase)}, 연간 ${won(r.annualIncrease)})`,
+      `가격 인상 필요율: ${r.neededRate === null ? "매출 입력 필요" : pct(r.neededRate)} (${r.revenueBasisLabel} ${won(r.revenueBasis)} 기준)`,
+      `예상 월 추가 매출: ${r.expectedAdditionalTotal === null ? "월 판매량 입력 필요" : won(r.expectedAdditionalTotal)} / 회수율: ${r.recoveryRate === null ? "계산 불가" : pct(r.recoveryRate)} (판매량 유지 가정)`,
+      `사업주 부담률 가정: ${(lastInput.burdenRate * 100).toFixed(1)}% (예시 가정, 확정 요율 아님)`,
+      ``, `[메뉴 가격표]`,
+      ...r.menus.map((m) => `- ${m.name}: ${won(m.price)} → ${won(m.suggested)}${m.keepOption ? " (낮은 가격 메뉴: 현재가 유지도 선택지)" : ""}`),
+      ``, `[공지문]`, makeNotice(lastInput, r),
+      ``, `※ AI 활용 참고용 계산입니다. 실제 급여·가격 결정 전 공식 자료와 전문가 확인이 필요합니다.`
+    ].join("\n");
+  }
+  async function copyText(text, label) {
+    try {
+      await navigator.clipboard.writeText(text);
+      $("copyStatus").textContent = `${label}을 복사했습니다.`;
+    } catch {
+      const ta = document.createElement("textarea");
+      ta.value = text; document.body.appendChild(ta); ta.select();
+      document.execCommand("copy"); ta.remove();
+      $("copyStatus").textContent = `${label}을 복사했습니다.`;
+    }
+  }
+  $("addEmployee").addEventListener("click", () => $("employees").appendChild(employeeRow()));
+  $("addMenu").addEventListener("click", () => $("menus").appendChild(menuRow()));
+  $("loadExample").addEventListener("click", loadExample);
+  $("clearInputs").addEventListener("click", clearInputs);
+  $("calculate").addEventListener("click", () => {
+    try {
+      lastInput = readInput();
+      lastResult = calculateAll(lastInput);
+      showError("");
+      render(lastInput, lastResult);
+    } catch (err) {
+      showError(err.message);
+      $("error").scrollIntoView({behavior:"smooth", block:"center"});
+    }
+  });
+  $("copyResult").addEventListener("click", () => copyText(resultText(), "결과 전체"));
+  $("copyNotice").addEventListener("click", () => copyText($("noticeText").textContent, "공지문"));
+  $("printResult").addEventListener("click", () => window.print());
+  loadExample();
+}
+</script>
+</body>
+</html>
